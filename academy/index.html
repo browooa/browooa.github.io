@@ -340,7 +340,13 @@ form.addEventListener('submit',async e=>{
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(data)
     });
-    await res.text().catch(()=>'');
+    await res.text().then(raw=>{
+      let parsed=null;
+      try{parsed=JSON.parse(raw);}catch(_){parsed=null;}
+      /* 접수 결과 확인용 (화면에는 표시하지 않음) */
+      window.__fsResult={status:res.status,ok:res.ok,body:parsed||String(raw).slice(0,300)};
+      if(!res.ok||(parsed&&(parsed.success===false||parsed.success==='false'))) throw new Error('rejected');
+    });
     document.getElementById('formArea').hidden=true;
     document.getElementById('doneArea').hidden=false;
     document.getElementById('formCard').setAttribute('aria-label','접수 완료');
