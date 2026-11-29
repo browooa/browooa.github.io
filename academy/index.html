@@ -341,22 +341,16 @@ form.addEventListener('submit',async e=>{
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(data)
     });
-    await res.text().then(raw=>{
-      let parsed=null;
-      try{parsed=JSON.parse(raw);}catch(_){parsed=null;}
-      /* 접수 결과 확인용 (화면에는 표시하지 않음) */
-      window.__fsResult={status:res.status,ok:res.ok,body:parsed||String(raw).slice(0,300)};
-      if(!res.ok) throw new Error('rejected');
-      if(parsed&&(parsed.success===false||parsed.success==='false')){
-        const n=document.getElementById('pendingNote');
-        const d=document.getElementById('dmNote');
-        if(d) d.hidden=true;
-        if(n) n.hidden=false;
-      };
-    });
+    const raw=await res.text().catch(()=>'');
+    let parsed=null;
+    try{parsed=JSON.parse(raw);}catch(_){parsed=null;}
+    /* 접수 결과 확인용 (화면에는 표시하지 않음) */
+    window.__fsResult={status:res.status,ok:res.ok,body:parsed||String(raw).slice(0,300)};
+    if(!res.ok) throw new Error('rejected');
+    const delayed=!!(parsed&&(parsed.success===false||parsed.success==='false'));
     document.getElementById('formArea').hidden=true;
-    document.getElementById('pendingNote').hidden=true;
-    document.getElementById('dmNote').hidden=false;
+    document.getElementById('pendingNote').hidden=!delayed;
+    document.getElementById('dmNote').hidden=delayed;
     document.getElementById('doneArea').hidden=false;
     document.getElementById('formCard').setAttribute('aria-label','접수 완료');
     const card=document.getElementById('formCard');
