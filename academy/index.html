@@ -263,7 +263,7 @@ select.text:invalid,.text.is-empty{color:var(--sub)}
       <p class="lead">처음 시작하시는 분들도 어렵게 생각하지 않으셔도 됩니다. 궁금한 점은 편하게 말씀해 주세요. 감사합니다.</p>
       <div class="callout">잠시 후 <b>원장님이 작성해 주신 전화번호로</b> 수강 커리큘럼을 보내드리도록 하겠습니다.</div>
       <p class="small" id="pendingNote" hidden>전송이 조금 지연되고 있어요. 인스타그램 DM(<a href="https://www.instagram.com/browooa_lash/" style="text-underline-offset:3px">@browooa_lash</a>)으로도 남겨주시면 더 빠르게 확인할 수 있어요.</p>
-      <p class="small">전화를 받기 어려우시면 인스타그램 DM(<a href="https://www.instagram.com/browooa_lash/" style="text-underline-offset:3px">@browooa_lash</a>)으로도 편하게 말씀해 주세요.</p>
+      <p class="small" id="dmNote">전화를 받기 어려우시면 인스타그램 DM(<a href="https://www.instagram.com/browooa_lash/" style="text-underline-offset:3px">@browooa_lash</a>)으로도 편하게 말씀해 주세요.</p>
       <div class="again"><button class="linkish" type="button" id="again">한 번 더 작성하기</button></div>
     </div>
   </div>
@@ -349,10 +349,14 @@ form.addEventListener('submit',async e=>{
       if(!res.ok) throw new Error('rejected');
       if(parsed&&(parsed.success===false||parsed.success==='false')){
         const n=document.getElementById('pendingNote');
+        const d=document.getElementById('dmNote');
+        if(d) d.hidden=true;
         if(n) n.hidden=false;
       };
     });
     document.getElementById('formArea').hidden=true;
+    document.getElementById('pendingNote').hidden=true;
+    document.getElementById('dmNote').hidden=false;
     document.getElementById('doneArea').hidden=false;
     document.getElementById('formCard').setAttribute('aria-label','접수 완료');
     const card=document.getElementById('formCard');
@@ -369,6 +373,8 @@ form.addEventListener('submit',async e=>{
 document.getElementById('again').addEventListener('click',()=>{
   document.getElementById('doneArea').hidden=true;
   document.getElementById('formArea').hidden=false;
+  document.getElementById('pendingNote').hidden=true;
+  document.getElementById('dmNote').hidden=false;
   btn.removeAttribute('aria-busy');
   btn.disabled=false;
   btn.firstChild.textContent='사전 질문 보내기 ';
