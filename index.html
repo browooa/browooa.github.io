@@ -4,68 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>브로우아 | BROWOOA</title>
-<meta name="description" content="브로우아 눈썹&속눈썹 목동본점 · 시술 예약, 아카데미 안내, 오시는 길·주차 안내.">
+<meta name="description" content="브로우아 눈썹&속눈썹 목동본점 · 시술 예약, 아카데미 수강문의, 오시는 길·주차 안내.">
 <meta name="theme-color" content="#F7F4EE">
 <meta property="og:title" content="브로우아 | BROWOOA">
 <meta property="og:description" content="Lash Design Studio & Academy · 서울 목동">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#F7F4EE;--ink:#1B1917;--sub:#6C655C;--line:rgba(27,25,23,.14);--point:#7E6334}
+:root{
+  --bg:#F7F4EE;
+  --surface:#FDFBF7;
+  --ink:#161412;
+  --sub:#575047;
+  --muted:#8A8175;
+  --line:rgba(22,20,18,.13);
+  --point:#7A5E32;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.page{width:100%;max-width:520px;margin:0 auto;padding:64px 26px 48px}
-.top{text-align:center;padding-bottom:34px;border-bottom:1px solid var(--line)}
-.wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1;letter-spacing:.06em}
-.tagline{margin-top:12px;font-size:10px;letter-spacing:.34em;color:var(--sub);text-transform:uppercase}
-nav{display:flex;flex-direction:column;gap:12px;margin-top:40px}
-a{color:inherit}
-a.card{color:var(--ink);display:block;padding:24px 24px 22px;border:1px solid var(--line);background:rgba(255,255,255,.42);text-decoration:none;transition:background .2s,border-color .2s}
-a.card:hover,a.card:focus-visible{background:rgba(255,255,255,.75);border-color:rgba(27,25,23,.32)}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(rgba(22,20,18,.024) 1px, transparent 0);
+  background-size:22px 22px;
+  color:var(--ink);
+  font:400 15.5px/1.65 'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  letter-spacing:-.015em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.page{width:100%;max-width:480px;margin:0 auto;padding:56px 22px 44px}
+.top{text-align:center;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.wordmark{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
+  font-size:46px;
+  line-height:1;
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+.tagline{
+  margin-top:11px;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.32em;
+  color:var(--sub);
+  text-transform:uppercase;
+}
+.meta{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--sub);
+  background:rgba(255,255,255,.55);
+  border:1px solid var(--line);
+  padding:5px 13px;
+  border-radius:999px;
+}
+nav{display:flex;flex-direction:column;gap:11px;margin-top:28px}
+a.card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:0 2px 10px rgba(22,20,18,.03);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+a.card:hover,a.card:focus-visible{
+  background:#FFFFFF;
+  border-color:rgba(22,20,18,.34);
+  box-shadow:0 6px 18px rgba(22,20,18,.06);
+  transform:translateY(-1px);
+}
 a.card:focus-visible{outline:2px solid var(--point);outline-offset:2px}
-a.card .k{display:block;font-size:11px;letter-spacing:.26em;color:var(--point);margin-bottom:8px}
-a.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-a.card .t b{font-weight:500;font-size:19px}
-a.card .t span{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--sub)}
-a.card p{margin:8px 0 0;font-size:13.5px;color:var(--sub);line-height:1.8}
-.foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--sub);line-height:1.9}
-.foot a{color:var(--sub);text-underline-offset:3px}
-@media(max-width:420px){.page{padding:48px 20px 40px}.wordmark{font-size:38px}}
+.card-body{min-width:0}
+.k-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.num{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:13px;
+  font-weight:600;
+  color:var(--point);
+  letter-spacing:.08em;
+}
+.k{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.22em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.title{
+  display:block;
+  font-size:17.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.35;
+}
+.desc{
+  margin:4px 0 0;
+  font-size:13.5px;
+  color:var(--sub);
+  line-height:1.5;
+}
+.arrow{
+  flex-shrink:0;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:18px;
+  color:var(--ink);
+  transition:background .16s ease, border-color .16s ease;
+}
+a.card:hover .arrow{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.foot{
+  margin-top:34px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:12px;
+  color:var(--sub);
+  line-height:1.9;
+}
+.foot a{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(22,20,18,.28);padding-bottom:1px}
+@media(max-width:420px){
+  .page{padding:42px 18px 36px}
+  .wordmark{font-size:40px}
+  a.card{padding:18px 18px}
+  .title{font-size:16.5px}
+}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="top">
+  <header class="top">
     <div class="wordmark">browooa</div>
     <div class="tagline">Lash Design Studio &amp; Academy</div>
-  </div>
+    <div class="meta">목동역 도보 3분 · 1:1 예약제</div>
+  </header>
 
-  <nav>
+  <nav aria-label="브로우아 주요 메뉴">
     <a class="card" href="reserve/">
-      <span class="k">Reserve</span>
-      <span class="t"><b>시술 예약</b><span>→</span></span>
-      <p>속눈썹펌 · LED 속눈썹 연장 · 펌포인트 · 1:1 예약제</p>
+      <div class="card-body">
+        <div class="k-row"><span class="num">01</span><span class="k">Reserve</span></div>
+        <span class="title">시술 예약</span>
+        <p class="desc">속눈썹펌 · LED 연장 · 펌포인트 예약 양식</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
+
     <a class="card" href="academy/">
-      <span class="k">Academy</span>
-      <span class="t"><b>아카데미 수강문의</b><span>→</span></span>
-      <p>수강 상담 사전 질문 · 나에게 맞는 1:1 과정 안내</p>
+      <div class="card-body">
+        <div class="k-row"><span class="num">02</span><span class="k">Academy</span></div>
+        <span class="title">아카데미 수강문의</span>
+        <p class="desc">1:1 교육 사전 질문 · 맞춤 커리큘럼 안내</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
+
     <a class="card" href="visit/">
-      <span class="k">Visit</span>
-      <span class="t"><b>오시는 길 · 주차 안내</b><span>→</span></span>
-      <p>목동역 7·8번 출구 도보 3~5분 · 상가주차장 안내</p>
+      <div class="card-body">
+        <div class="k-row"><span class="num">03</span><span class="k">Visit</span></div>
+        <span class="title">오시는 길 · 주차 안내</span>
+        <p class="desc">목동역 7·8번 출구 · 상가주차장 안내</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
+
     <a class="card" href="https://blog.naver.com/browooa_" target="_blank" rel="noopener">
-      <span class="k">Blog</span>
-      <span class="t"><b>브로우아 블로그</b><span>→</span></span>
-      <p>시술 후기 · 눈매 디자인 · 아카데미 이야기</p>
+      <div class="card-body">
+        <div class="k-row"><span class="num">04</span><span class="k">Blog</span></div>
+        <span class="title">브로우아 블로그</span>
+        <p class="desc">시술 후기 · 눈매 디자인 · 아카데미 이야기</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
   </nav>
 
-  <div class="foot">
+  <footer class="foot">
     서울특별시 양천구 목동로19길 13, 1층 브로우아<br>
-    <a href="https://link.inpock.co.kr/browooa">브로우아 링크</a> · Mok-dong, Seoul
-  </div>
+    <a href="https://instagram.com/browooa_lash" target="_blank" rel="noopener">@browooa_lash</a> · Mok-dong, Seoul
+  </footer>
 </div>
 </body>
 </html>
