@@ -335,6 +335,8 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
     lastText=text;
     resultText.value=text;
     result.hidden=false;
+    resultText.style.height='auto';
+    resultText.style.height=Math.min(resultText.scrollHeight+4,420)+'px';
   }
 
   function showError(msg){
