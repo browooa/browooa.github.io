@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시술 예약 | 브로우아 BROWOOA</title>
+<meta name="description" content="브로우아 눈썹&속눈썹 목동본점 시술 예약 양식. 속눈썹펌, LED 속눈썹 연장, 펌포인트 · 1:1 예약제로 진행합니다. 서울 목동.">
+<meta name="theme-color" content="#F7F4EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시술 예약 | 브로우아 BROWOOA">
+<meta property="og:description" content="속눈썹펌 · LED 속눈썹 연장 · 펌포인트. 1:1 예약제로 진행합니다. 서울 목동 브로우아.">
+<meta property="og:image" content="https://gogossingg111-cell.github.io/og-cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* VOICE: 원장님이 카톡으로 예약 안내를 보내던 담백한 말투
+   IDEA: 예약 전에 건네는 한 장의 예약 카드
+   PICTURE: 아이보리 책상 위 카드지 한 장, 밑줄형 칸과 작은 선택 버튼들
+   COLOUR/TYPE: #F7F4EE 아이보리 · 잉크 블랙 · 브라운 포인트 / Cormorant Garamond + Gowun Batang + Noto Sans KR
+   LAYOUT: 워드마크 → 인사 카드 → 예약 전 안내 카드 → [시술 예약 양식] 카드 → 복사 완료 카드 → 푸터 */
+:root{--bg:#F7F4EE;--paper:#FFFDF7;--ink:#1B1917;--sub:#6C655C;--line:rgba(27,25,23,.16);--point:#7E6334;--butter:#F3E7BE}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.batang{font-family:'Gowun Batang','Noto Sans KR',serif}
+a{color:inherit}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:clamp(28px,6vw,60px) clamp(16px,5vw,26px) 48px;position:relative}
+
+/* header */
+.top{text-align:center;padding:0 0 clamp(20px,3vw,28px)}
+.top .mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(25px,5.2vw,32px);line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#111}
+.top .rule{width:28px;height:1px;background:var(--ink);margin:16px auto 14px;opacity:.5}
+.top .kind{font-size:11px;letter-spacing:.32em;color:var(--sub);text-transform:uppercase}
+
+/* paper card */
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 rgba(27,25,23,.04),0 18px 40px -28px rgba(27,25,23,.35);padding:clamp(20px,5vw,36px);position:relative}
+.card+.card{margin-top:clamp(14px,2.6vw,20px)}
+
+/* hero inside intro */
+.hero{padding:clamp(2px,1vw,6px) 0 clamp(16px,2.4vw,20px);border-bottom:1px solid var(--line-soft,rgba(27,25,23,.08));margin-bottom:clamp(16px,2.6vw,20px)}
+.eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--point)}
+.hero h1{margin:0;font-size:clamp(27px,6.4vw,32px);line-height:1.3;font-weight:300;letter-spacing:-.02em}
+.hero h1 em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:.74em;letter-spacing:.01em;color:var(--sub);display:block;margin-top:4px}
+
+/* intro */
+.intro p{margin:0 0 13px;font-size:15px;line-height:1.9;color:#2B2723;text-wrap:pretty}
+.intro p:last-child{margin-bottom:0}
+.intro .hello{font-size:16.5px;font-weight:500;margin-bottom:14px}
+
+/* guide */
+.guide{background:rgba(255,253,247,.72)}
+.guide h2{font-size:15px;font-weight:500;margin:0 0 4px;letter-spacing:.01em}
+.guide .lead{margin:0 0 16px;font-size:13px;color:var(--sub);line-height:1.8}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.guide li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:start}
+.guide li .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;line-height:1.4;color:var(--point)}
+.guide li p{margin:0;font-size:14px;line-height:1.8;color:#2B2723}
+.guide li b{font-weight:500}
+.guide li span.sub{display:block;margin-top:2px;font-size:13px;color:var(--sub);line-height:1.75}
+
+/* form head */
+.formhead{display:flex;align-items:center;gap:12px;margin:0 0 clamp(18px,3vw,26px);padding-bottom:13px;border-bottom:1px solid var(--ink)}
+.formhead h2{font-size:15.5px;font-weight:500;margin:0;letter-spacing:.01em}
+.formhead .count{margin-inline-start:auto;font-size:11.5px;color:var(--sub);letter-spacing:.04em;white-space:nowrap}
+
+/* fields */
+.field{margin:0 0 clamp(22px,3.2vw,28px)}
+.field>label,.field .qlabel{display:flex;align-items:baseline;gap:9px;margin:0 0 9px;font-size:15px;font-weight:500;line-height:1.5}
+.num{display:inline-block;font-family:'Cormorant Garamond',Georgia,serif;font-size:16.5px;line-height:1;color:var(--point);min-width:17px;font-weight:500}
+.req{margin-inline-start:5px;font-size:10.5px;letter-spacing:.08em;color:var(--point);border:1px solid rgba(126,99,52,.4);border-radius:999px;padding:1px 7px;font-weight:400;white-space:nowrap;align-self:center}
+.opt{margin-inline-start:5px;font-size:10.5px;letter-spacing:.06em;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-weight:400;white-space:nowrap;align-self:center}
+.hint{display:block;margin:-3px 0 9px 26px;font-size:12.5px;color:var(--sub);line-height:1.65;font-weight:400}
+.text{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px;transition:border-color .2s}
+.text::placeholder{color:#A79E90}
+.text:focus{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+textarea.text{min-height:104px;border:1px solid var(--line);padding:11px 12px;background:#FFFEFB;resize:vertical;line-height:1.8}
+textarea.text:focus{border-color:var(--ink);box-shadow:none}
+.two{display:flex;flex-direction:column;gap:14px}
+.two .row span{display:block;font-size:12.5px;color:var(--sub);letter-spacing:.02em;margin-bottom:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);background:#FFFEFB;font-size:14px;line-height:1.3;color:#3B3630;cursor:pointer;transition:background .18s,border-color .18s,color .18s;user-select:none}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:has(input:focus-visible){outline:2px solid var(--point);outline-offset:2px}
+@media(hover:hover){.chip:hover{border-color:var(--ink)}}
+.group{padding:0;border:0;margin:0 0 clamp(22px,3.2vw,28px)}
+.group>legend{display:block;padding:0}
+.group>legend .num{margin-right:9px}
+
+/* submit */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 14px;font:inherit;font-size:15.5px;font-weight:500;letter-spacing:.01em;text-align:center;color:var(--paper);background:var(--ink);border:1px solid var(--ink);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:#33302B;border-color:#33302B}
+.btn:focus-visible{outline:2px solid var(--point);outline-offset:3px}
+.btn .arrow{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1}
+.btn.ghost{color:var(--ink);background:transparent;border-color:var(--line)}
+.btn.ghost:hover{background:rgba(27,25,23,.05);border-color:rgba(27,25,23,.32)}
+.microcopy{text-align:center;font-size:12px;color:var(--sub);margin:12px 0 0;line-height:1.7}
+
+/* result */
+.result{margin-top:18px;padding:clamp(16px,4vw,20px);border:1px solid rgba(126,99,52,.32);background:rgba(243,231,190,.32)}
+.result[hidden]{display:none}
+.result .rtitle{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:500;line-height:1.6}
+.result .rtitle .check{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;border:1px solid var(--point);border-radius:50%;color:var(--point);font-size:11px}
+.result .rsub{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:#4A4238}
+.result textarea{width:100%;min-height:190px;font:inherit;font-size:13.5px;line-height:1.9;color:#2B2723;background:#FFFDF7;border:1px solid var(--line);padding:12px 13px;resize:vertical}
+.result .acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.result .acts .btn{min-height:50px;font-size:14.5px}
+.result .rnote{margin:11px 0 0;font-size:12px;color:var(--sub);line-height:1.7;text-align:center}
+.result .rnote[hidden]{display:none}
+
+/* error */
+.err{margin:14px 0 0;padding:11px 13px;border:1px solid rgba(150,60,40,.4);background:#FBEFEA;color:#6B2C1C;font-size:13px;line-height:1.8}
+.err[hidden]{display:none}
+
+/* bottom */
+.bottom{margin-top:clamp(22px,4vw,32px);text-align:center}
+.under{display:inline-block;margin:16px 8px 0;font-size:13px;color:var(--sub);text-decoration:none;letter-spacing:.01em}
+.under:hover{color:var(--ink)}
+.under u{text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}
+
+/* footer */
+.foot{text-align:center;margin-top:clamp(26px,5vw,40px);font-size:11.5px;line-height:2;color:var(--sub);letter-spacing:.01em}
+.foot a{color:var(--sub);text-underline-offset:3px}
+.foot .fname{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:.14em;color:var(--ink);display:block;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a href="../" style="text-decoration:none" aria-label="브로우아">
+    <div class="mark">browooa</div>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="kind">Lash Design Studio · Mok-dong</div>
+  </a>
+</header>
+
+<section class="card intro" aria-label="인사말">
+  <div class="hero">
+    <p class="eyebrow">Reservation</p>
+    <h1>시술 예약<em>book your lash</em></h1>
+  </div>
+  <p class="hello">안녕하세요, 브로우아입니다.</p>
+  <p>브로우아는 모든 시술을 1:1 예약제로 진행하고 있습니다. 아래 양식에 적어 주시면 확인 후 오픈채팅으로 예약 가능한 시간을 안내해 드립니다.</p>
+  <p>처음 오시는 분은 지금 눈 상태와 원하시는 디자인을 함께 확인하고 진행하니, 편하게 적어 주세요.</p>
+</section>
+
+<section class="card guide" aria-labelledby="g-title">
+  <h2 id="g-title">예약 전 안내</h2>
+  <p class="lead">예약을 남기시기 전에 세 가지만 확인해 주세요.</p>
+  <ol>
+    <li>
+      <span class="n">01</span>
+      <p><b>1:1 예약제</b>로 운영합니다.<span class="sub">한 분씩만 예약을 받고, 확정된 시간에는 다른 예약을 받지 않습니다.</span></p>
+    </li>
+    <li>
+      <span class="n">02</span>
+      <p>예약 시간 <b>정각에 맞춰 도착</b>해 주세요.<span class="sub">준비 시간을 포함해 여유 있게 진행하려는 안내입니다.</span></p>
+    </li>
+    <li>
+      <span class="n">03</span>
+      <p>예약 <b>전날·당일에는 변경과 취소가 어렵고, 환불도 어렵습니다.</b><span class="sub">일정이 어려워지셨다면 최대한 빠르게 오픈채팅으로 알려 주세요.</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="card" id="formCard" aria-label="시술 예약 양식">
+  <div class="formhead">
+    <h2>[시술 예약 양식]</h2>
+    <span class="count">7문항 · 1분</span>
+  </div>
+
+  <form id="reserve" novalidate autocomplete="on">
+    <div class="field">
+      <label for="name"><span class="num">1</span>성함<span class="req">필수</span></label>
+      <input class="text" id="name" name="성함" type="text" placeholder="성함을 적어주세요" autocomplete="name" required>
+    </div>
+
+    <div class="field">
+      <label for="tel"><span class="num">2</span>연락처<span class="req">필수</span></label>
+      <span class="hint">예약 확정 안내를 받으실 번호예요.</span>
+      <input class="text" id="tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+    </div>
+
+    <fieldset class="group">
+      <legend class="qlabel"><span class="num">3</span>원하시는 시술<span class="req">필수</span></legend>
+      <span class="hint">잘 모르시겠다면 '상담 후 결정'을 골라 주세요.</span>
+      <div class="chips" data-group="시술">
+        <label class="chip"><input type="radio" name="원하시는 시술" value="속눈썹펌" required><span>속눈썹펌</span></label>
+        <label class="chip"><input type="radio" name="원하시는 시술" value="LED 속눈썹 연장"><span>LED 속눈썹 연장</span></label>
+        <label class="chip"><input type="radio" name="원하시는 시술" value="펌포인트"><span>펌포인트</span></label>
+        <label class="chip"><input type="radio" name="원하시는 시술" value="언더펌 추가"><span>언더펌 추가</span></label>
+        <label class="chip"><input type="radio" name="원하시는 시술" value="상담 후 결정"><span>상담 후 결정</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend class="qlabel"><span class="num">4</span>타샵 속눈썹 연장 제거 유무<span class="req">필수</span></legend>
+      <span class="hint">다른 곳에서 연장을 받으셨다면 '있음'을 골라 주세요.</span>
+      <div class="chips" data-group="제거 유무">
+        <label class="chip"><input type="radio" name="타샵 속눈썹 연장 제거" value="없음" required><span>없음</span></label>
+        <label class="chip"><input type="radio" name="타샵 속눈썹 연장 제거" value="있음"><span>있음</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend class="qlabel"><span class="num">5</span>최근 3개월 이내 속눈썹 펌 이력<span class="req">필수</span></legend>
+      <span class="hint">연장·펌포인트 시술을 받으실 때 꼭 확인하는 부분이에요.</span>
+      <div class="chips" data-group="펌 이력">
+        <label class="chip"><input type="radio" name="최근 3개월 펌 이력" value="없음" required><span>없음</span></label>
+        <label class="chip"><input type="radio" name="최근 3개월 펌 이력" value="있음"><span>있음</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="date1"><span class="num">6</span>희망 날짜 및 시간<span class="req">필수</span></label>
+      <span class="hint">가능한 시간 두 가지를 적어 주시면 조율이 빨라요.</span>
+      <div class="two">
+        <div class="row">
+          <span>1순위</span>
+          <input class="text" id="date1" name="희망 일시 1순위" type="text" placeholder="예: 12월 5일 목요일 오후 2시" required>
+        </div>
+        <div class="row">
+          <span>2순위 (선택)</span>
+          <input class="text" id="date2" name="희망 일시 2순위" type="text" placeholder="예: 12월 6일 금요일 오전 11시">
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:clamp(18px,2.6vw,24px)">
+      <label for="note"><span class="num">7</span>기타 문의·요청사항</label>
+      <textarea class="text" id="note" name="기타 문의·요청사항" placeholder="원하시는 디자인이나 궁금한 점을 편하게 적어 주세요."></textarea>
+    </div>
+
+    <button class="btn" type="submit" id="send">예약 양식 복사하고 카카오톡 열기 <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="microcopy">작성하신 내용은 예약 안내 목적으로만 사용됩니다.</p>
+    <div class="err" id="err" hidden role="alert"></div>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <p class="rtitle"><span class="check" aria-hidden="true">✓</span>예약 양식이 복사되었어요!</p>
+      <p class="rsub">열린 오픈채팅방에 붙여넣기 후 전송해 주세요.</p>
+      <textarea id="resultText" readonly aria-label="복사된 예약 양식"></textarea>
+      <div class="acts">
+        <a class="btn" href="https://open.kakao.com/o/sgTEjWSf" target="_blank" rel="noopener">카카오톡 오픈채팅방 열기 <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="btn ghost" type="button" id="copyAgain">복사된 양식 다시 복사</button>
+      </div>
+      <p class="rnote" id="fallbackNote" hidden>창이 자동으로 열리지 않았다면 위 '오픈채팅방 열기'를 눌러 주세요.</p>
+    </div>
+  </form>
+</section>
+
+<div class="bottom">
+  <p style="margin:0;font-size:13px;color:var(--sub);line-height:1.85">예약 확인이나 급한 문의는 오픈채팅으로 바로 말씀해 주세요.</p>
+  <a class="under" href="../visit/">오시는 길 · 주차 안내 &nbsp;<u>→</u></a>
+  <a class="under" href="../academy/">아카데미 안내 &nbsp;<u>→</u></a>
+</div>
+
+<footer class="foot">
+  <span class="fname">browooa</span>
+  서울특별시 양천구 목동로19길 13, 1층 브로우아<br>
+  <a href="https://link.inpock.co.kr/browooa">브로우아 링크</a> · <a href="https://www.instagram.com/browooa_lash/">@browooa_lash</a><br>
+  Lash Design Studio &amp; Academy · Mok-dong, Seoul
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KAKAO='https://open.kakao.com/o/sgTEjWSf';
+  var form=document.getElementById('reserve');
+  var errBox=document.getElementById('err');
+  var result=document.getElementById('result');
+  var resultText=document.getElementById('resultText');
+  var fallbackNote=document.getElementById('fallbackNote');
+  var copyAgain=document.getElementById('copyAgain');
+  var lastText='';
+
+  function val(id){ return (document.getElementById(id).value||'').replace(/\s+/g,' ').trim(); }
+  function picked(name){
+    var el=form.querySelector('input[name="'+name+'"]:checked');
+    return el?el.value:'';
+  }
+
+  function build(){
+    var lines=[];
+    lines.push('[브로우아 시술 예약]');
+    lines.push('');
+    lines.push('· 성함: '+val('name'));
+    lines.push('· 연락처: '+val('tel'));
+    lines.push('· 원하시는 시술: '+(picked('원하시는 시술')||'-'));
+    lines.push('· 타샵 연장 제거: '+(picked('타샵 속눈썹 연장 제거')||'-'));
+    lines.push('· 최근 3개월 펌 이력: '+(picked('최근 3개월 펌 이력')||'-'));
+    lines.push('· 희망 1순위: '+val('date1'));
+    if(val('date2')) lines.push('· 희망 2순위: '+val('date2'));
+    lines.push('· 요청사항: '+(val('note')||'없음'));
+    lines.push('');
+    lines.push('위 내용으로 예약 문의드립니다.');
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';
+    ta.style.top='-1000px';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0,text.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copy(text){
+    return new Promise(function(resolve){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); },
+          function(){ resolve(legacyCopy(text)); });
+      }else{
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  function showResult(text){
+    lastText=text;
+    resultText.value=text;
+    result.hidden=false;
+    fallbackNote.hidden=false;
+  }
+
+  function showError(msg){
+    errBox.textContent=msg;
+    errBox.hidden=false;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    errBox.hidden=true;
+
+    var missing=[];
+    var telDigits=val('tel').replace(/[^0-9]/g,'');
+    if(!val('name')) missing.push({el:document.getElementById('name'),label:'성함'});
+    if(telDigits.length<9) missing.push({el:document.getElementById('tel'),label:'연락처'});
+    if(!picked('원하시는 시술')) missing.push({el:form.querySelector('[data-group="시술"] .chip'),label:'원하시는 시술'});
+    if(!picked('타샵 속눈썹 연장 제거')) missing.push({el:form.querySelector('[data-group="제거 유무"] .chip'),label:'타샵 연장 제거 유무'});
+    if(!picked('최근 3개월 펌 이력')) missing.push({el:form.querySelector('[data-group="펌 이력"] .chip'),label:'최근 3개월 펌 이력'});
+    if(!val('date1')) missing.push({el:document.getElementById('date1'),label:'희망 날짜 1순위'});
+
+    if(missing.length){
+      showError(missing.map(function(m){return m.label;}).join(', ')+' 항목을 확인해 주세요.');
+      var first=missing[0].el;
+      first.focus({preventScroll:true});
+      var y=first.getBoundingClientRect().top+window.pageYOffset-90;
+      window.scrollTo({top:Math.max(y,0),behavior:'smooth'});
+      return;
+    }
+
+    var text=build();
+
+    /* 사용자가 누른 그 자리에서 새 창을 열어 팝업 차단을 피한다 */
+    var win=null;
+    try{ win=window.open(KAKAO,'_blank','noopener'); }catch(err){ win=null; }
+
+    showResult(text);
+    if(win) fallbackNote.hidden=true;
+
+    copy(text).then(function(ok){
+      if(!ok){
+        result.querySelector('.rtitle').innerHTML='<span class="check" aria-hidden="true">✓</span>아래 양식을 길게 눌러 복사해 주세요';
+        result.querySelector('.rsub').textContent='복사가 자동으로 되지 않았어요. 아래 칸을 눌러 전체 선택 후 복사해 주세요.';
+        resultText.focus();
+        resultText.select();
+      }
+      var y=result.getBoundingClientRect().top+window.pageYOffset-16;
+      window.scrollTo({top:Math.max(y,0),behavior:'smooth'});
+    });
+  });
+
+  copyAgain.addEventListener('click',function(){
+    copy(lastText||build()).then(function(ok){
+      copyAgain.textContent=ok?'복사되었어요':'길게 눌러 복사해 주세요';
+      setTimeout(function(){ copyAgain.textContent='복사된 양식 다시 복사'; },1800);
+    });
+  });
+
+  /* 양식을 고치면 미리보기도 함께 갱신한다 */
+  ['input','change'].forEach(function(ev){
+    form.addEventListener(ev,function(){
+      if(!result.hidden) showResult(build());
+    });
+  });
+})();
+</script>
+</body>
+</html>
