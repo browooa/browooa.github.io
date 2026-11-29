@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브로우아 아카데미 | BROWOOA ACADEMY</title>
+<meta name="description" content="기술을 외우는 것이 아니라, 이해하고 응용하는 디자이너를 위한 1:1 교육. 속눈썹 창업 정규반, 펌, 펌포인트, LED 마스터 클래스. 서울 목동 브로우아 아카데미.">
+<meta name="theme-color" content="#F6F1E7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="브로우아 아카데미 | BROWOOA ACADEMY">
+<meta property="og:description" content="기술을 외우는 것이 아니라, 이해하고 응용하는 디자이너를 위한 1:1 교육. 서울 목동 브로우아 아카데미.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* VOICE: 절제된 패션 에디토리얼, 담백한 원장 말투
+   IDEA: 브로우아 교육 안내서(책)를 한 장씩 넘기며 내 과정을 찾는 페이지
+   PICTURE: 첫 화면의 과정 찾기 — 질문을 따라 내려가는 사다리
+   COLOUR/TYPE: 아이보리·베이지·블랙, 버터 옐로우 포인트 / Cormorant Garamond + Noto Sans KR
+   LAYOUT: 상단 바 → 과정 찾기 → 과정 상세 → 철학 → FAQ → 문의 */
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#16130F);--ink:light-dark(#1A1A1A,#EFE8DA);--sub:light-dark(#62594D,#B8AE9E);--line:light-dark(#CFC5B5,#3A342C);--panel:light-dark(#ECE3D3,#211D17);--gold:light-dark(#7E6334,#D2B47A);--butter:light-dark(#F1E2A8,#5A4E22);--card:light-dark(#FBF8F2,#1C1914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+a{color:inherit}
+header{border-bottom:1px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-weight:500;letter-spacing:.06em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);padding-block:clamp(36px,6vw,80px)}
+h1{font-size:clamp(44px,6vw,76px);line-height:1;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:italic}
+.lead{font-size:18px;color:var(--sub);max-width:34ch;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+.finder{background:var(--card);border:1px solid var(--ink);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:20px;min-height:460px}
+.path{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
+.path span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.qnum{font-size:14px;color:var(--gold);font-weight:500}
+.q{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:500;margin:0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;font-size:16px;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:14px 18px;min-height:56px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .2s}
+.opt:hover{background:var(--panel)}.opt:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt small{color:var(--sub);font-size:14px;display:block}
+.res{background:var(--butter);padding:22px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--ink)}
+.res .name{font-size:clamp(32px,4vw,44px);line-height:1}
+.res .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn{font:inherit;font-size:15px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.band{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--ink)}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--sub);margin:0 0 32px;max-width:60ch}
+.course{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);padding-block:32px;border-top:1px solid var(--line)}
+.course h3{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 6px}
+.course .ko{font-weight:500;margin:0 0 10px}
+.course .why{color:var(--sub);margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:16px}
+.plan{background:var(--card);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.plan b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px}
+.plan .price{font-weight:500;white-space:nowrap}
+.plan .m{font-size:14px;color:var(--gold);font-weight:500}
+.plan p{margin:0;font-size:15px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:'+';font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1}
+details[open] summary::after{content:'−'}
+.steps{display:flex;flex-direction:column;gap:14px;padding:0 0 18px}
+.step{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px}
+.step .k{font-size:14px;color:var(--gold);font-weight:500}
+.step p{margin:0;font-size:15px}
+.note{font-size:14px;color:var(--sub);margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 18px}
+th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--sub)}
+.phil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.quote{font-size:clamp(28px,3.6vw,44px);line-height:1.3;font-weight:500;margin:0;text-wrap:balance}
+.pts{display:grid;gap:18px}
+.pts div{border-top:1px solid var(--line);padding-top:12px}
+.pts b{font-weight:500;display:block}
+.pts p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.contact{background:var(--panel)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;font-size:16px}
+.contact dt{color:var(--sub);font-size:14px}
+.contact dd{margin:0;font-weight:500}
+footer{padding-block:24px;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.hero,.course,.phil,.contact .wrap{grid-template-columns:minmax(0,1fr)}.finder{min-height:0}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--sub)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">BROWOOA ACADEMY</div>
+<nav aria-label="페이지 메뉴"><a href="#finder">과정 찾기</a><a href="#courses">과정 안내</a><a href="#about">교육 철학</a><a href="#faq">FAQ</a><a href="#contact">문의</a><a href="../visit/">오시는 길</a></nav>
+</div></header>
+
+<main>
+<section class="wrap hero" id="finder" aria-labelledby="t-hero">
+<div>
+<h1 id="t-hero" class="serif">Lashes,<br><em>Understood.</em></h1>
+<p class="lead">기술을 외우는 것이 아니라, 이해하고 응용하는 디자이너를 위한 교육. 지금의 경력에서 시작해 나에게 맞는 과정을 찾아보세요.</p>
+<div class="facts"><span>모든 수업 1:1</span><span>민아 디자이너 직접 진행</span><span>실제 모델 실습</span><span>서울 목동</span></div>
+</div>
+<div class="finder" aria-live="polite" id="fbox"></div>
+</section>
+
+<section class="band" id="courses" aria-labelledby="t-courses"><div class="wrap">
+<h2 id="t-courses" class="serif">The Courses</h2>
+<p class="sub">경력과 학습 목표에 따라 네 가지 과정 중에서 선택합니다. 회차마다 무엇을, 왜 배우는지 펼쳐서 확인하세요.</p>
+<div id="clist"></div>
+<p class="note">※ 개인 재료비 별도 · 지정 스타터 키트 의무 구매 없음 · 실제 모델은 수강생이 직접 모집하며 모집 방법과 조건을 안내합니다.</p>
+</div></section>
+
+<section class="band" id="about" aria-labelledby="t-about"><div class="wrap phil">
+<div>
+<p class="serif" style="font-size:24px;font-style:italic;color:var(--sub);margin:0 0 12px">Every technique needs a reason.</p>
+<h2 id="t-about" class="quote">기술에는 이유가 있어야 합니다.</h2>
+<p style="margin:20px 0 0">같은 기술도 고객의 눈매와 자연모 상태에 따라 결과가 달라집니다. 브로우아 아카데미는 시술 순서를 외우는 데 그치지 않고, 원리를 이해하고 실제 시술에 적용할 수 있도록 교육합니다.</p>
+<p>저는 제 교육에 자신 있습니다. 배우는 시간이 의미 있도록, 실제 현장에서 필요한 기술과 판단 기준을 전달하겠습니다.</p>
+<p style="color:var(--gold);font-weight:500;margin:0">민아 디자이너</p>
+</div>
+<div class="pts">
+<div><b>1:1 직접 교육</b><p>수강생의 손동작과 시술 과정을 직접 확인합니다. 같은 실수를 반복하지 않도록 원인을 짚고, 숙련도에 맞춰 연습 방향을 제안합니다.</p></div>
+<div><b>실제 결과를 바꾸는 판단력</b><p>같은 롯드를 사용해도 자연모의 길이와 방향, 연화 상태에 따라 결과가 달라집니다. 연장 역시 자연모 분리, 부착 위치와 각도, 글루량에 따라 완성도와 유지력이 달라집니다.</p></div>
+<div><b>이론보다 실습에 집중</b><p>반복 학습이 가능한 기초 이론은 온라인으로 먼저 익히고, 대면 시간은 마네킹과 실제 모델 실습, 개인별 교정에 집중합니다.</p></div>
+<div><b>현실적인 창업 준비</b><p>고객 상담, 시술 시간, 예약 정책, 재료 선택, 메뉴 가격 설정 등 1인샵 운영에 필요한 실무도 함께 다룹니다.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="faq" aria-labelledby="t-faq"><div class="wrap">
+<h2 id="t-faq" class="serif">Questions</h2>
+<p class="sub">수강 전 가장 많이 받는 질문입니다.</p>
+<div id="flist"></div>
+</div></section>
+
+<section class="band contact" id="contact" aria-labelledby="t-contact"><div class="wrap">
+<div>
+<h2 id="t-contact" class="serif">Begin with<br><em>a conversation.</em></h2>
+<p style="margin:16px 0 0">과정 선택은 상담에서 시작합니다. 지금의 경력과 고민을 먼저 들려주세요. 경력과 숙련도를 확인한 뒤 적합한 과정을 안내합니다.</p>
+</div>
+<div>
+<dl><dt>교육 문의</dt><dd>인스타그램 DM · 프로필 링크</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/browooa_lash/">@browooa_lash</a></dd><dt>수업 방식</dt><dd>1:1 Private Education · 서울 목동</dd><dt>오시는 길</dt><dd>서울 양천구 목동로19길 13, 1층 <a href="../visit/" style="text-decoration:underline;text-underline-offset:3px">위치·주차 안내 →</a></dd></dl>
+<div class="row" style="margin-top:20px"><a class="btn" href="https://www.instagram.com/browooa_lash/">인스타그램에서 문의하기</a><a class="btn ghost" href="../visit/">오시는 길 · 주차 안내</a></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><p style="margin:0 0 8px">서울특별시 양천구 목동로19길 13, 1층 브로우아 · <a href="../visit/" style="text-decoration:underline;text-underline-offset:3px">오시는 길·주차 안내</a></p>BROWOOA ACADEMY · 1:1 PRIVATE EDUCATION / SEOUL, KOREA · 교육 수료만으로 모든 시술이 완성되는 것은 아니며, 숙련도는 개인 연습과 실습 경험에 따라 달라집니다.</div></footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={
+creator:{id:'creator',en:'Lash Creator Course',ko:'속눈썹 창업 정규반',why:'속눈썹 시술을 처음 배우는 분이 기술 습득부터 창업 준비까지 단계적으로 경험하도록 구성한 1:1 정규 교육입니다.',
+ plans:[['Basic','총 7회 · 실제 모델 7명','3,400,000원','속눈썹펌 · 일반글루 클래식 연장 · 더블 연장. 기초 디자인, 부착 정확도, 유지력 관리, 창업 실무.'],['Premium','총 9회 · 실제 모델 9명','4,000,000원','베이직 공통 과정에 LED 인시아노 · LED 논시아노 · 펌포인트, LED 글루·램프 호환성 및 안전 관리를 더합니다.']],
+ steps:[['1회차','속눈썹펌 + 연장 기초 · 모델 1명. 눈매·모질에 따른 롯드 선택, 연화 판단과 중화, 핀셋 사용과 인조모 집기 기초.'],['2회차','페이퍼·마네킹 집중 연습. 자연모 분리, 부착 위치·방향·각도 교정, 적정 글루량과 모근 거리 조절.'],['3회차','일반글루 클래식 연장 기초 · 모델 1명. 눈매·자연모 분석, 테이핑, 정확한 부착 실습과 피드백.'],['4회차','클래식 연장 응용 · 모델 1명. 눈매별 디자인, 좌우 균형, 유지력에 영향을 주는 시술 습관 점검.'],['5회차','속눈썹펌 + 일반 연장 · 모델 2명 / 약 4시간. 두 시술의 동선과 시간 관리.'],['6회차','일반글루 더블 연장 · 모델 1명. 클래식과 더블의 구조·밀도 차이, 자연모에 따른 인조모 선택.'],['7회차','BASIC: 선택형 집중 교정 + 창업 준비. PREMIUM: LED 인시아노 연장 · 모델 1명.'],['8회차','PREMIUM: LED 논시아노 + 펌포인트 · 모델 1명. 논시아노 경화 조건, 펌포인트 원리와 순서.'],['9회차','PREMIUM: 선택형 집중 교정 + 프리미엄 메뉴 구성과 창업 운영 상담.']],
+ extra:'기본 시술부터 시작하고 LED 도입 계획이 아직 없다면 베이직을, 창업 초기부터 다양한 연장 방식과 복합 시술 메뉴를 구성하고 싶다면 프리미엄을 추천합니다. 베이직 수강 중 프리미엄으로 변경할 수 있으며 추가 교육비는 800,000원입니다. 일반 회차는 약 2~2시간 30분이며, 이론은 온라인 선행 강의로 먼저 익힙니다.'},
+perm:{id:'perm',en:'Lash Perm Class',ko:'속눈썹펌 전문 클래스',why:'고객마다 눈매와 자연모의 길이, 방향, 모질이 다르기 때문에 정해진 순서만 외워서는 원하는 컬을 안정적으로 만들기 어렵습니다. 롯드 선택과 연화 판단의 이유를 이해하고 결과를 스스로 분석하도록 교육합니다.',
+ plans:[['1DAY','5시간 · 실제 모델 2명','1,000,000원','속눈썹펌 경험은 있지만 롯드 선택이나 연화 판단이 어렵고, 반복되는 컬 문제를 해결하고 싶은 경력자를 위한 집중 교정 수업.'],['2DAY','총 10시간 · 실제 모델 4명','1,900,000원','속눈썹펌을 처음 배우거나 기초부터 다시 정리하고 싶은 분을 위한 과정. 기본기부터 디자인 응용까지 단계적으로 연습합니다.']],
+ steps:[['1DAY','이론 1시간 → 모델 1 기본기 점검(기존 시술 습관 확인과 교정) → 모델 2 디자인 응용(다른 눈매와 모질에서 컬과 방향 응용).'],['2DAY · 1일차','속눈썹 구조, 모질 분석, 펌제 원리, 롯드 선택. 실제 모델 2명으로 기본 시술 순서와 손동작을 익힙니다.'],['2DAY · 2일차','눈매에 맞는 컬 디자인, 좌우 비대칭, 연화 문제 분석. 모델 2명을 추가로 시술하며 부족한 부분을 교정합니다.']],
+ extra:'시술 순서는 알고 있지만 결과가 일정하지 않다면 1DAY를, 펌제 원리와 롯드 선택부터 차근차근 익히고 싶다면 2DAY를 추천합니다.'},
+pp:{id:'pp',en:'Perm Point Class',ko:'펌포인트 전문 클래스',why:'펌포인트는 연장과 펌의 기술을 연결하는 복합 시술입니다. 순서를 외우기보다 시술 가능 여부, 연장 부착 상태, 롯드 선택, 연화 판단을 종합적으로 이해하는 것이 중요합니다.',
+ plans:[['1DAY','6시간 · 실제 모델 2명','1,000,000원','LED 연장과 속눈썹펌 경험이 모두 있는 디자이너를 위한 집중 수업.'],['3DAY','총 15시간 · 실제 모델 3명','2,800,000원','속눈썹펌 경험은 있지만 연장 경험이 없거나 부족한 분이 연장 기초, LED 논시아노, 펌포인트를 단계적으로 배웁니다.']],
+ steps:[['1DAY','이론 1시간 → 모델 1 기본 실습(전체 시술 흐름 점검) → 모델 2 응용 및 교정(컬·방향 교정과 보완점 정리).'],['3DAY · 1일차','속눈썹 연장 기초. 핀셋 사용, 자연모 분리, 인조모 선택, 글루량과 부착 각도. 페이퍼·마네킹 연습 후 모델 1 실습.'],['3DAY · 2일차','LED 논시아노. 글루 특성과 경화 조건, 램프 사용과 안전 관리. 모델 2에게 논시아노 연장 시술.'],['3DAY · 3일차','펌포인트 실전. 시술 원리와 순서, 롯드 선택과 연화 판단. 모델 3을 시술하며 컬과 방향 교정.']],
+ extra:'3DAY는 속눈썹펌 경험이 없는 완전 초보자를 위한 과정이 아닙니다. 연장 부착이 안정적이지 않으면 복합 시술에서도 문제가 생기기 때문에, 자연모 분리와 부착 기본기를 충분히 확인한 뒤 다음 단계로 넘어갑니다.'},
+led:{id:'led',en:'LED Master Class',ko:'LED 마스터 클래스',why:'LED 연장은 램프를 비추는 것만으로 완성되는 기술이 아닙니다. 인시아노와 논시아노는 글루 특성과 경화 조건이 다르며, 두 시스템의 차이를 이해하고 고객의 상태와 시술 목적에 맞춰 판단하도록 교육합니다.',
+ plans:[['1DAY','6시간 · 실제 모델 2명','1,200,000원','일반 연장과 속눈썹펌에 숙련된 경력자가 LED 기술을 빠르게 도입하는 압축 과정.'],['2DAY','총 12시간 · 실제 모델 4명','2,300,000원','기술마다 모델을 따로 시술하며, 혼자 할 수 있을 때까지 교정하는 통합 심화 과정.']],
+ table:true,
+ steps:[['1DAY','이론 1시간 → 모델 1 LED 인시아노 → 모델 2 LED 논시아노 + 펌포인트 복합 시술과 최종 피드백.'],['2DAY · 1일차','LED 경화 원리와 장비 안전, 글루별 특성 비교. 모델 1 인시아노, 모델 2 논시아노를 각각 시술해 차이를 직접 경험합니다.'],['2DAY · 2일차','펌포인트 순서, 적합성 판단, 롯드 선택과 연화 판단. 모델 3 기본 실습, 모델 4로 다른 눈매와 모질을 응용합니다.']],
+ extra:'두 과정 모두 일반 연장과 속눈썹펌 경험이 있는 분을 대상으로 합니다. 1DAY 수강 후 1개월 이내 2DAY로 전환하시면 차액 1,100,000원으로 추가 수업을 진행합니다. 논시아노라고 해서 모든 알레르기 가능성이 사라지는 것은 아닙니다.'}
+};
+const R={
+perm2:['perm','Lash Perm 2DAY','총 10시간 · 실제 모델 4명','1,900,000원','처음 배우거나 기초부터 다시 정리하고 싶은 분께 맞습니다. 서로 다른 모델 4명으로 기본기부터 디자인 응용까지 연습합니다.'],
+basic:['creator','Creator BASIC','총 7회 · 실제 모델 7명','3,400,000원','속눈썹펌, 클래식, 더블 연장으로 기본기를 다지고 창업 실무까지 준비합니다. 수강 중 프리미엄으로 변경할 수 있습니다.'],
+premium:['creator','Creator PREMIUM','총 9회 · 실제 모델 9명','4,000,000원','기본 시술에 LED 인시아노·논시아노·펌포인트까지 더해 창업 초기부터 메뉴를 넓게 구성할 수 있습니다.'],
+perm1:['perm','Lash Perm 1DAY','5시간 · 실제 모델 2명','1,000,000원','시술 순서는 알지만 결과가 일정하지 않은 분께 맞는 집중 교정 수업입니다.'],
+pp3:['pp','Perm Point 3DAY','총 15시간 · 실제 모델 3명','2,800,000원','펌 경력을 바탕으로 연장 기초, LED 논시아노, 펌포인트까지 단계적으로 확장합니다.'],
+led1:['led','LED Master 1DAY','6시간 · 실제 모델 2명','1,200,000원','LED 기술을 빠르게 도입하는 압축 과정입니다. 1개월 이내 2DAY로 전환할 수 있습니다.'],
+led2:['led','LED Master 2DAY','총 12시간 · 실제 모델 4명','2,300,000원','인시아노, 논시아노, 펌포인트를 기술마다 모델을 따로 시술하며 충분히 교정받습니다.'],
+pp1:['pp','Perm Point 1DAY','6시간 · 실제 모델 2명','1,000,000원','LED 연장과 펌 경력을 바탕으로 펌포인트 자체에 집중하는 수업입니다.']
+};
+const Q={
+start:['속눈썹 시술 경험이 있나요?',[['처음이에요','','new'],['네, 있어요','','exp']]],
+new:['무엇부터 시작하고 싶나요?',[['속눈썹펌부터 배우고 싶어요','','=perm2'],['창업이 목표예요','연장과 펌을 처음부터 체계적으로','biz']]],
+biz:['LED·펌포인트까지 처음부터 배울까요?',[['기본 시술부터 탄탄하게','','=basic'],['처음부터 메뉴를 넓게','LED · 펌포인트 포함','=premium']]],
+exp:['지금 할 수 있는 시술은 무엇인가요?',[['속눈썹펌만 할 수 있어요','','permonly'],['일반 연장 + 속눈썹펌','','ledq'],['LED 연장 + 속눈썹펌','','=pp1']]],
+permonly:['다음 목표는 무엇인가요?',[['펌 결과를 안정적으로 만들고 싶어요','좌우 차이, 컬 방향 문제','=perm1'],['연장과 펌포인트를 더하고 싶어요','','=pp3']]],
+ledq:['LED를 어떻게 배우고 싶나요?',[['빠르게 도입하고 싶어요','숙련자 압축 과정','=led1'],['기술마다 충분히 실습하고 싶어요','모델 4명','=led2']]]
+};
+const box=document.getElementById('fbox');let hist=[];
+function render(){
+ const cur=hist.length?hist[hist.length-1]:{k:'start'};
+ const trail=hist.map(h=>h.label).filter(Boolean);
+ const pathHtml=trail.length?'<div class="path" aria-label="선택한 답">'+trail.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'<div class="path"><span>질문에 답하면 맞는 과정을 안내해 드려요</span></div>';
+ if(cur.k.startsWith('=')){
+  const r=R[cur.k.slice(1)];
+  box.innerHTML=pathHtml+'<div class="qnum">추천 과정</div><div class="res"><div class="name serif">'+esc(r[1])+'</div><div class="meta"><span>'+esc(r[2])+'</span><span>'+esc(r[3])+'</span></div><div>'+esc(r[4])+'</div></div><div class="row"><a class="btn" href="#c-'+r[0]+'">과정 자세히 보기</a><a class="btn ghost" href="#contact">상담 문의</a><button class="btn ghost" type="button" id="reset">처음부터 다시</button></div><p class="note" style="margin:0">최종 과정은 상담에서 경력과 숙련도를 확인한 뒤 함께 정합니다.</p>';
+ }else{
+  const q=Q[cur.k];
+  box.innerHTML=pathHtml+'<div class="qnum">질문 '+(hist.length+1)+'</div><p class="q">'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,i)=>'<button class="opt" type="button" data-i="'+i+'"><span>'+esc(o[0])+(o[1]?'<small>'+esc(o[1])+'</small>':'')+'</span><span class="serif" aria-hidden="true" style="font-size:24px">→</span></button>').join('')+'</div><div class="row">'+(hist.length?'<button class="btn ghost" type="button" id="back">이전 질문</button>':'')+'</div>';
+ }
+}
+box.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');
+ if(o){const cur=hist.length?hist[hist.length-1]:{k:'start'};const opt=Q[cur.k][1][+o.dataset.i];hist.push({k:opt[2],label:opt[0]});render();box.querySelector('button,a')?.focus();return}
+ if(e.target.id==='back'){hist.pop();render();return}
+ if(e.target.id==='reset'){hist=[];render();box.querySelector('.opt')?.focus()}
+});
+render();
+const ledTable='<table class="stack"><caption style="text-align:left;font-weight:500;padding:0 0 8px">기술별 실습 모델</caption><thead><tr><th>기술</th><th>1DAY</th><th>2DAY</th></tr></thead><tbody><tr><td>LED 인시아노</td><td>모델 1명</td><td>모델 1명</td></tr><tr><td>LED 논시아노</td><td>펌포인트와 함께 1명</td><td><b>단독 1명</b></td></tr><tr><td>펌포인트</td><td>논시아노와 함께 1명</td><td><b>기본 1명 + 응용 1명</b></td></tr></tbody></table>';
+document.getElementById('clist').innerHTML=Object.values(C).map(c=>'<article class="course" id="c-'+c.id+'"><div><h3 class="serif">'+esc(c.en)+'</h3><p class="ko">'+esc(c.ko)+'</p><p class="why">'+esc(c.why)+'</p></div><div><div class="plans">'+c.plans.map(p=>'<div class="plan"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b>'+esc(p[0])+'</b><span class="price">'+esc(p[2])+'</span></div><div class="m">'+esc(p[1])+'</div><p>'+esc(p[3])+'</p></div>').join('')+'</div>'+(c.table?ledTable:'')+'<details><summary>회차별 커리큘럼</summary><div class="steps">'+c.steps.map(s=>'<div class="step"><span class="k">'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>').join('')+'</div></details><details><summary>과정 선택 안내</summary><p style="margin:0 0 18px;font-size:15px">'+esc(c.extra)+'</p></details></div></article>').join('');
+const F=[['실습은 어떻게 진행되나요?','모든 수업은 민아 디자이너가 직접 진행하는 1:1 교육입니다. 이론은 회차당 최대 1시간으로 구성하며, 실제 모델을 시술하는 동안 손동작과 디자인 판단 과정을 확인하고 바로 교정합니다.'],['완전 초보자도 수강할 수 있나요?','네. 창업 정규반은 핀셋 사용부터 속눈썹펌, 클래식·더블 연장까지 단계적으로 배우는 과정입니다. 속눈썹펌 2DAY도 처음 배우는 분을 위한 과정입니다.'],['실제 모델은 누가 준비하나요?','수강생이 직접 모집합니다. 모집이 처음인 분을 위해 안내 문구와 모델 조건, 준비 방법을 공유하며, 모델의 속눈썹 상태에 따라 실습 내용이 조정될 수 있습니다.'],['재료를 반드시 구매해야 하나요?','수강료와 개인 재료비는 별도입니다. 특정 브랜드나 고가의 스타터 키트 구매를 강요하지 않으며, 필요한 준비물과 실제 사용 제품의 특성, 구매처를 안내합니다.'],['수업 중 사진이나 영상을 촬영해도 되나요?','네, 시연과 실습 내용을 촬영해 복습하셔도 됩니다. 다만 실제 모델 촬영에는 모델의 동의가 필요합니다.'],['수업을 들으면 바로 시술할 수 있나요?','수료만으로 모든 시술 능력이 완성되는 것은 아닙니다. 기존 경력과 개인별 숙련도에 따라 추가 연습이 필요합니다.'],['수료 후에도 질문할 수 있나요?','교육 내용에 관한 간단한 질문은 가능합니다. 추가 모델 실습, 기술 교정, 보충 수업 등 별도 교육에는 추가 교육비가 발생하며 상담 후 안내합니다.'],['일정은 어떻게 정하나요?','등록 후 상호 일정을 조율합니다. 모델 일정과 수업 진행 상황에 따라 변경될 수 있습니다.']];
+document.getElementById('flist').innerHTML=F.map(f=>'<details><summary>'+esc(f[0])+'</summary><p style="margin:0 0 18px;max-width:70ch">'+esc(f[1])+'</p></details>').join('');
+}
+</script>
+</body>
+</html>
