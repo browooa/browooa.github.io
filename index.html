@@ -18,7 +18,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto San
 .wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1;letter-spacing:.06em}
 .tagline{margin-top:12px;font-size:10px;letter-spacing:.34em;color:var(--sub);text-transform:uppercase}
 nav{display:flex;flex-direction:column;gap:12px;margin-top:40px}
-a.card{display:block;padding:24px 24px 22px;border:1px solid var(--line);background:rgba(255,255,255,.42);text-decoration:none;transition:background .2s,border-color .2s}
+a{color:inherit}
+a.card{color:var(--ink);display:block;padding:24px 24px 22px;border:1px solid var(--line);background:rgba(255,255,255,.42);text-decoration:none;transition:background .2s,border-color .2s}
 a.card:hover,a.card:focus-visible{background:rgba(255,255,255,.75);border-color:rgba(27,25,23,.32)}
 a.card:focus-visible{outline:2px solid var(--point);outline-offset:2px}
 a.card .k{display:block;font-size:11px;letter-spacing:.26em;color:var(--point);margin-bottom:8px}
