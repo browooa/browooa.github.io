@@ -250,8 +250,9 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
         <a class="btn" href="https://open.kakao.com/o/sgTEjWSf" target="_blank" rel="noopener">카카오톡 오픈채팅방 열기 <span class="arrow" aria-hidden="true">→</span></a>
         <button class="btn ghost" type="button" id="copyAgain">복사된 양식 다시 복사</button>
       </div>
-      <p class="rnote" id="fallbackNote" hidden>창이 자동으로 열리지 않았다면 위 '오픈채팅방 열기'를 눌러 주세요.</p>
+      <p class="rnote">카카오톡이 자동으로 열리지 않으면 위 '오픈채팅방 열기'를 눌러 주세요.</p>
     </div>
+    <a id="kakaoAuto" href="https://open.kakao.com/o/sgTEjWSf" target="_blank" rel="noopener" hidden aria-hidden="true" tabindex="-1">오픈채팅방</a>
   </form>
 </section>
 
@@ -272,12 +273,11 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
 
 <script>
 (function(){
-  var KAKAO='https://open.kakao.com/o/sgTEjWSf';
   var form=document.getElementById('reserve');
   var errBox=document.getElementById('err');
   var result=document.getElementById('result');
   var resultText=document.getElementById('resultText');
-  var fallbackNote=document.getElementById('fallbackNote');
+  var kakaoAuto=document.getElementById('kakaoAuto');
   var copyAgain=document.getElementById('copyAgain');
   var lastText='';
 
@@ -335,7 +335,6 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
     lastText=text;
     resultText.value=text;
     result.hidden=false;
-    fallbackNote.hidden=false;
   }
 
   function showError(msg){
@@ -367,12 +366,9 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
 
     var text=build();
 
-    /* 사용자가 누른 그 자리에서 새 창을 열어 팝업 차단을 피한다 */
-    var win=null;
-    try{ win=window.open(KAKAO,'_blank','noopener'); }catch(err){ win=null; }
-
+    /* 사용자가 누른 그 자리에서 새 창을 연다 (팝업 차단 회피) */
     showResult(text);
-    if(win) fallbackNote.hidden=true;
+    try{ kakaoAuto.click(); }catch(err){}
 
     copy(text).then(function(ok){
       if(!ok){
