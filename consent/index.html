@@ -193,6 +193,18 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
         <input class="text" id="tel" name="연락처" type="tel" inputmode="tel" placeholder="010-0000-0000" required autocomplete="tel">
       </div>
     </div>
+
+    <div class="row two">
+      <div class="field">
+        <label for="bdate">예약 시술 날짜</label>
+        <input class="text" id="bdate" name="예약 시술 날짜" type="date" required>
+      </div>
+      <div class="field">
+        <label for="btime">예약 시술 시간</label>
+        <input class="text" id="btime" name="예약 시술 시간" type="time" required>
+      </div>
+    </div>
+    <p class="hint" style="margin:-8px 0 0">예약하신 시술 날짜와 시간을 적어 주세요.</p>
   </div>
 </section>
 
@@ -281,7 +293,8 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
     <div class="sechead"><span class="num">V</span><h2>서명일자 &amp; 서명</h2><span class="tag">필수</span></div>
 
     <div class="field">
-      <label for="sigDate">서명일자</label>
+      <label for="sigDate">서명일자 (동의서 작성일)</label>
+      <span class="hint">동의서를 작성하는 날짜입니다. 오늘 날짜가 자동으로 들어갑니다.</span>
       <input class="text" id="sigDate" name="서명일자" type="date" required>
     </div>
 
@@ -330,6 +343,8 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
   <input type="hidden" name="모델명" id="fName">
   <input type="hidden" name="생년월일" id="fBirth">
   <input type="hidden" name="연락처" id="fTel">
+  <input type="hidden" name="예약 시술 날짜" id="fBDate">
+  <input type="hidden" name="예약 시술 시간" id="fBTime">
   <input type="hidden" name="체크리스트" id="fCheck">
   <input type="hidden" name="시술선택" id="fTreat">
   <input type="hidden" name="현재 눈 상태 메모" id="fMemo">
@@ -498,6 +513,8 @@ function check(){
   if(!nameInput.value.trim()){nameInput.focus();return '모델명을 적어 주세요.';}
   if(!document.getElementById('birth').value.trim()){document.getElementById('birth').focus();return '생년월일을 적어 주세요.';}
   if(!document.getElementById('tel').value.trim()){document.getElementById('tel').focus();return '연락처를 적어 주세요.';}
+  if(!document.getElementById('bdate').value){document.getElementById('bdate').focus();return '예약 시술 날짜를 골라 주세요.';}
+  if(!document.getElementById('btime').value){document.getElementById('btime').focus();return '예약 시술 시간을 골라 주세요.';}
   if(!document.getElementById('agree').checked){document.getElementById('agree').focus();return '시술동의서 내용에 동의해 주세요.';}
   if(!dateEl.value){dateEl.focus();return '서명일자를 확인해 주세요.';}
   if(!hasInk){return '서명란에 손가락으로 서명해 주세요.';}
@@ -524,6 +541,8 @@ form.addEventListener('submit',e=>{
   fill('fName',nameInput.value.trim());
   fill('fBirth',document.getElementById('birth').value.trim());
   fill('fTel',document.getElementById('tel').value.trim());
+  fill('fBDate',document.getElementById('bdate').value);
+  fill('fBTime',document.getElementById('btime').value);
   fill('fCheck',picked('check').join(' / '));
   fill('fTreat',picked('시술').join(', '));
   fill('fMemo',document.getElementById('memo').value.trim());
@@ -552,7 +571,7 @@ form.addEventListener('submit',e=>{
 });
 
 /* 필수 체크가 풀리면 경고를 지워 준다 */
-['agree','name','birth','tel'].forEach(id=>{
+['agree','name','birth','tel','bdate','btime'].forEach(id=>{
   document.getElementById(id).addEventListener('input',()=>{errBox.hidden=true;});
   document.getElementById(id).addEventListener('change',()=>{errBox.hidden=true;});
 });
