@@ -597,7 +597,7 @@ function termsPlainText(){
   const out=[];
   [...t.children].forEach(ch=>{
     if(ch.classList.contains('agree'))return;
-    const txt=(ch.textContent||'').replace(/\s+/g,' ').trim();
+    const txt=(ch.textContent||'').replace(/\s+/g,' ').trim().replace(/^(\d{2})\s*/,'$1. ');
     if(txt)out.push(txt);
   });
   return out.join('\n\n');
