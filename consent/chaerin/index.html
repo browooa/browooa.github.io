@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="무료모델 시술 동의서 | 채린 디자이너">
 <meta property="og:description" content="채린 디자이너 무료모델 시술 동의서. 시술 전 확인 사항을 작성하고 손가락 서명으로 제출해 주세요.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
 <style>
 /* VOICE: 종이 동의서를 그대로 옮긴 담백한 문장, 앞뒤에 붙이는 안내만 시술자 말투
    IDEA: 시술 전에 건네는 한 장의 동의서 (card stock)
@@ -20,7 +20,7 @@
 :root{--bg:#F7F4EE;--paper:#FFFDF7;--ink:#1B1917;--sub:#6C655C;--line:rgba(27,25,23,.16);--point:#7E6334;--butter:#F3E7BE}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
 .batang{font-family:'Gowun Batang','Noto Sans KR',serif}
@@ -91,11 +91,13 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
 .check input:focus-visible{outline:2px solid var(--point);outline-offset:2px}
 
 /* terms */
-.terms{font-size:14px;line-height:1.95;color:#2B2723;letter-spacing:-.005em}
-.terms p{margin:0 0 13px;text-wrap:pretty}
+.terms{font-size:14px;line-height:1.9;color:#2B2723;letter-spacing:-.005em}
+.terms p{margin:0 0 12px;text-wrap:pretty}
 .terms p:last-child{margin-bottom:0}
-.terms h3{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--point);margin:20px 0 9px;padding:0}
-.terms h3:first-of-type{margin-top:4px}
+.terms strong{font-weight:600;color:#141210}
+.terms h3{display:flex;align-items:baseline;gap:8px;margin:22px 0 10px;padding:16px 0 0;border-top:1px solid rgba(27,25,23,.1);font-size:14px;font-weight:600;letter-spacing:.005em;color:var(--ink);line-height:1.45}
+.terms h3:first-of-type{margin-top:18px}
+.terms h3 .tnum{font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;font-weight:500;color:var(--point);letter-spacing:.06em;line-height:1}
 .terms .who{font-weight:500;border-bottom:1px solid rgba(27,25,23,.42);min-width:86px;display:inline-block;text-align:center;color:var(--point);line-height:1.35;vertical-align:baseline}
 .terms .closing{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
 .agree{display:flex;align-items:flex-start;gap:11px;margin-top:18px;padding:14px 15px;background:rgba(126,99,52,.06);border:1px solid rgba(126,99,52,.28);cursor:pointer;font-size:14.5px;line-height:1.7;font-weight:500;color:#3A2E17;-webkit-tap-highlight-color:transparent}
@@ -106,6 +108,12 @@ textarea.text:focus{border-color:var(--ink);box-shadow:none}
 .agree input:focus-visible{outline:2px solid var(--point);outline-offset:2px}
 .agree .req{font-weight:400;color:#6B5A38}
 .caution{margin:14px 0 0;padding:13px 15px;background:rgba(126,99,52,.05);border-left:2px solid rgba(126,99,52,.35);font-size:12.5px;line-height:1.8;color:#4A443B}
+
+/* policy notice */
+.policy{margin:0 0 clamp(20px,3vw,26px);padding:14px 15px;background:rgba(126,99,52,.06);border:1px solid rgba(126,99,52,.3);border-left:3px solid rgba(126,99,52,.6);font-size:13.5px;line-height:1.85;color:#3A2E17}
+.policy .plabel{display:block;margin:0 0 7px;font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--point)}
+.policy p{margin:0}
+.policy strong{font-weight:600;color:#1B1917}
 
 /* signature */
 .sigwrap{margin-top:4px}
@@ -161,7 +169,7 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
   <h1>무료모델 시술 동의서</h1>
   <p class="sub">Brow &amp; Lash · Free Model</p>
   <p>모델로 참여해 주셔서 감사합니다. 시술 전 확인을 위해 아래 내용을 적어 주세요. 3분이면 충분해요.</p>
-  <p>무료 모델 시술은 <b>시술 부위 촬영과 홍보 게시를 조건으로</b> 진행됩니다. 기본 정보와 건강 체크리스트를 적어 주시고, 희망 시술은 <b>연장·펌 중 하나만</b> 골라 주세요.</p>
+  <p>무료 모델 시술은 <b>시술 부위 및 얼굴 촬영과 홍보 게시를 조건으로</b> 진행됩니다. 기본 정보와 건강 체크리스트를 적어 주시고, 희망 시술은 <b>연장·펌 중 하나만</b> 골라 주세요.</p>
   <p>맨 아래 시술동의서를 읽으신 뒤 <b>동의 체크</b>와 <b>손가락 서명</b>까지 마치면 제출하실 수 있어요.</p>
   <div class="note">제출하신 내용은 시술 전 확인용으로 채린 디자이너에게 전달됩니다. 적기 어려운 부분은 비워 두시고 오셔서 함께 정해도 괜찮아요.</div>
 </section>
@@ -204,18 +212,13 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
     </div>
 
     <p class="caution">체크한 내용은 시술 전 확인용입니다. <b>해당되는 항목이 있으면 시술 전에 꼭 말씀해 주세요.</b> 체크하지 않았거나 사실과 다르게 알리지 않은 내용으로 인해 발생한 문제의 책임은 본인에게 있습니다.</p>
-
-    <label class="agree" style="margin-top:14px">
-      <input type="checkbox" id="confirm" required>
-      <span>시술 전 콘택트렌즈를 반드시 제거하고, 시술 후 24시간 동안 물 닿음·세안·사우나·유분기 제품 사용 주의사항을 지키겠습니다. <span class="req">(필수 확인)</span></span>
-    </label>
   </div>
 </section>
 
 <section class="card" aria-label="희망 시술 및 상담">
   <div class="sec">
     <div class="sechead"><span class="num">III</span><h2>희망 시술 및 상담</h2><span class="tag opt">선택</span></div>
-    <p class="hint" style="margin:-6px 0 16px">시술 종류와 디자인은 샵에 오셔서 상담 후 결정하셔도 됩니다. 원하시는 항목만 골라 주세요.</p>
+    <p class="hint" style="margin:-6px 0 16px">받으실 시술을 하나 골라 주세요. 디자인은 아래 안내대로 시술자가 눈매를 보고 정합니다.</p>
 
     <fieldset class="group">
       <legend><span class="cnum">01</span>시술 선택 <span style="font-weight:400;color:var(--sub);font-size:12.5px">(둘 중 하나)</span></legend>
@@ -225,10 +228,15 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
       </div>
     </fieldset>
 
+    <div class="policy">
+      <span class="plabel">디자인 결정 안내</span>
+      <p>무료 모델 모집은 <strong>홍보·포트폴리오 촬영 목적</strong>으로 진행되므로, 시술자가 모델분의 눈매를 직접 보고 <strong>사진이 가장 잘 나오는 스타일</strong>로 판단하여 시술합니다. 시술 디자인에 대한 디테일한 개인 니즈가 있으신 경우 무료 모델 시술과는 적합하지 않을 수 있습니다.</p>
+    </div>
+
     <div class="field">
-      <label for="memo">원하시는 느낌 / 기타 상담 내용</label>
-      <span class="hint">원하시는 눈매 느낌이나 평소 눈 상태 등 참고할 사항을 적어 주세요.</span>
-      <textarea class="text" id="memo" name="상담내용" placeholder="예: 눈꺼풀이 얇아서 최대한 자연스럽게 하고 싶어요 / 3주 뒤 중요한 일정이 있어요"></textarea>
+      <label for="memo">원하시는 느낌 / 눈 상태 메모</label>
+      <span class="hint">시술자가 참고할 눈 상태나 간단한 메모를 적어 주세요. 적지 않으셔도 됩니다.</span>
+      <textarea class="text" id="memo" name="상담내용" placeholder="예: 눈꺼풀이 얇아서 자연스러운 느낌이 좋아요 / 3주 뒤 중요한 일정이 있어요"></textarea>
     </div>
   </div>
 </section>
@@ -240,17 +248,20 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
     <div class="terms">
       <p>본인 <span class="who" id="nameEcho"></span> 님은 채린 디자이너의 무료 모델 시술 조건과 내용을 충분히 안내받았으며, 본인의 자발적 판단과 선택에 따라 이에 신청하였습니다.</p>
 
-      <h3>초상권 · 촬영 · 홍보 게시 동의</h3>
-      <p>시술 확인 및 포트폴리오·마케팅·홍보 목적으로 시술 부위(눈매·전후 사진 및 영상) 촬영이 <b>필수로 진행</b>되며, 촬영된 자료가 인스타그램·블로그·카페 등 SNS 및 온라인 홍보 채널에 게시·활용될 수 있음을 충분히 안내받았고 이에 <b>전적으로 동의</b>합니다.</p>
-      <p>무료 모델 시술을 신청할 때 본인이 위 촬영 및 홍보 게시 조건을 직접 확인하고 동의한 것이므로, 초상권 침해, 게시 중단, 삭제, 수정, 금전적 보상 등 일체의 이의를 제기하지 않음에 동의합니다.</p>
+      <h3><span class="tnum">01</span>촬영 및 초상권 동의</h3>
+      <p>시술 확인 및 포트폴리오·마케팅·홍보 목적으로 <strong>시술 부위 및 얼굴(눈매·전체 모습 등) 전·후 사진·영상 촬영</strong>이 필수로 진행되며, 촬영된 자료가 인스타그램·블로그·카페 등 SNS 및 온라인 홍보 채널에 <strong>게시·활용</strong>될 수 있음을 안내받았고 이에 <strong>전적으로 동의</strong>합니다.</p>
+      <p>신청할 때 본인이 위 촬영 및 홍보 게시 조건을 직접 확인하고 동의한 것이므로, <strong>초상권 침해, 게시 중단·삭제·수정, 금전적 보상 등 일체의 이의를 제기하지 않음</strong>에 동의합니다.</p>
 
-      <h3>시술 특성과 결과</h3>
-      <p>무료 모델 시술은 정식 유료 시술과 달리 포트폴리오·연습·시술 테스트 목적으로 진행되므로 <b>시술 시간이 더 오래 걸릴 수 있으며</b>, 결과물(컬·디자인·유지력·대칭 등)이나 개인차에 따른 불만족을 이유로 재시술, 환불, 보상 등을 요구할 수 없습니다.</p>
+      <h3><span class="tnum">02</span>시술 특성 및 디자인 기준</h3>
+      <p>무료 모델 시술은 정식 유료 시술과 달리 홍보·포트폴리오 촬영 목적으로 진행되므로 <strong>시술 시간이 더 오래 걸릴 수 있으며</strong>, 디자인은 시술자가 눈매를 보고 <strong>사진이 가장 잘 나오는 스타일로 판단하여 진행</strong>합니다.</p>
+      <p>결과물(컬·디자인·유지력·대칭 등)이나 개인차에 따른 불만족을 이유로 <strong>재시술·환불·보상 등을 요구할 수 없습니다.</strong></p>
 
-      <h3>안전 · 면책</h3>
+      <h3><span class="tnum">03</span>알러지·안전 및 미고지 책임</h3>
       <p>속눈썹 연장 및 펌 시술 과정에서 접착제·화학제품·테이프 등에 의한 일시적 충혈, 눈 시림, 이물감, 알러지 반응, 가모·자모 탈락이 발생할 수 있음을 고지받았습니다.</p>
-      <p>수면 부족·눈 피로·기왕력(안질환·수술 이력 등)을 고지하지 않거나 무리하게 시술을 진행해 발생한 문제 및 시술 전·후 발생하는 모든 책임은 본인에게 있습니다.</p>
-      <p>시술 후 어떠한 경우에도 환불·재시술·손해배상 등 시술자(채린 디자이너)에게 민·형사상 법적 책임을 묻지 않음에 동의합니다.</p>
+      <p>수면 부족·눈 피로·기왕력(안질환·수술 이력 등)을 고지하지 않았거나 무리하게 시술을 진행해 발생한 문제에 대해 <strong>시술자(채린 디자이너)의 민·형사상 책임이 면제</strong>됨에 동의합니다.</p>
+
+      <h3><span class="tnum">04</span>환불·면책 및 최종 동의</h3>
+      <p>시술 후 어떠한 경우에도 <strong>환불·재시술·손해배상 등으로 시술자(채린 디자이너)에게 민·형사상 법적 책임을 묻지 않음</strong>에 동의합니다.</p>
       <p>개인정보(모델명·생년월일·연락처·서명)는 시술 확인과 동의 이력 보관 목적으로만 수집·이용되며, 그 밖의 목적으로 사용하지 않습니다.</p>
 
       <div class="closing">
@@ -486,7 +497,6 @@ function check(){
   if(!nameInput.value.trim()){nameInput.focus();return '모델명을 적어 주세요.';}
   if(!document.getElementById('birth').value.trim()){document.getElementById('birth').focus();return '생년월일을 적어 주세요.';}
   if(!document.getElementById('tel').value.trim()){document.getElementById('tel').focus();return '연락처를 적어 주세요.';}
-  if(!document.getElementById('confirm').checked){document.getElementById('confirm').focus();return '시술 전후 주의사항 확인란에 체크해 주세요.';}
   if(!document.getElementById('agree').checked){document.getElementById('agree').focus();return '시술동의서 내용에 동의해 주세요.';}
   if(!dateEl.value){dateEl.focus();return '서명일자를 확인해 주세요.';}
   if(!hasInk){return '서명란에 손가락으로 서명해 주세요.';}
@@ -541,7 +551,7 @@ form.addEventListener('submit',e=>{
 });
 
 /* 필수 체크가 풀리면 경고를 지워 준다 */
-['confirm','agree','name','birth','tel'].forEach(id=>{
+['agree','name','birth','tel'].forEach(id=>{
   document.getElementById(id).addEventListener('input',()=>{errBox.hidden=true;});
   document.getElementById(id).addEventListener('change',()=>{errBox.hidden=true;});
 });
