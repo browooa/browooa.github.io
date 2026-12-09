@@ -19,7 +19,7 @@
 /* VOICE: 종이 동의서를 그대로 옮긴 담백한 문장, 앞뒤에 붙이는 안내만 시술자 말투
    IDEA: 시술 전에 건네는 한 장의 동의서 (card stock)
    PICTURE: 아이보리 책상 위 카드지 한 장, 번호가 매겨진 칸과 손끝 서명란
-   COLOUR/TYPE: #F7F4EE 아이보리 · #FFFDF7 페이퍼 · #1B1917 잉크 · #7E6334 포인트 / Cormorant Garamond + Gowun Batang + Noto Sans KR
+   COLOUR/TYPE: #F7F4EE 아이보리 ⁠·⁠ #FFFDF7 페이퍼 ⁠·⁠ #1B1917 잉크 ⁠·⁠ #7E6334 포인트 / Cormorant Garamond + Gowun Batang + Noto Sans KR
    LAYOUT: 워드마크 → 안내 카드 → [기본 정보] → [체크리스트] → [희망 시술] → [시술동의서] → [서명] → 제출 */
 :root{--bg:#F7F4EE;--paper:#FFFDF7;--ink:#1B1917;--sub:#6C655C;--line:rgba(27,25,23,.16);--point:#7E6334;--butter:#F3E7BE}
 *{box-sizing:border-box;min-width:0}
@@ -70,6 +70,7 @@ a{color:inherit}
 textarea.text{min-height:104px;border:1px solid var(--line);padding:12px 13px;background:#FFFEFB;resize:vertical;line-height:1.8}
 textarea.text:focus{border-color:var(--ink);box-shadow:none}
 .row{display:grid;gap:clamp(16px,3vw,22px)}
+.row+.row{margin-top:clamp(18px,3vw,24px)}
 @media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
 
 /* chips */
@@ -162,7 +163,7 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
   <div class="mark">Chaerin</div>
   <div class="rule" aria-hidden="true"></div>
   <div class="who-name">채린 디자이너</div>
-  <div class="kind">Free Model · Consent</div>
+  <div class="kind">Free Model ⁠·⁠ Consent</div>
 </header>
 
 <noscript><div class="card" style="margin-bottom:16px"><p style="margin:0;font-size:14px;line-height:1.85">이 동의서는 서명과 제출에 스크립트를 사용합니다. 브라우저에서 JavaScript를 켜 주시거나, 채린 디자이너에게 말씀해 주세요.</p></div></noscript>
@@ -171,9 +172,9 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
 
 <section class="card intro" aria-label="동의서 안내">
   <h1>무료모델 시술 동의서</h1>
-  <p class="sub">Brow &amp; Lash · Free Model</p>
+  <p class="sub">Brow &amp; Lash ⁠·⁠ Free Model</p>
   <p>모델로 참여해 주셔서 감사합니다. 시술 전 확인을 위해 아래 내용을 적어 주세요. 3분이면 충분해요.</p>
-  <p>무료 모델 시술은 <b>시술 부위 및 얼굴 촬영과 홍보 게시를 조건으로</b> 진행됩니다. 기본 정보와 건강 체크리스트를 적어 주시고, 희망 시술은 <b>연장·펌 중 하나만</b> 골라 주세요.</p>
+  <p>무료 모델 시술은 <b>시술 부위 및 얼굴 촬영과 홍보 게시를 조건으로</b> 진행됩니다. 기본 정보와 건강 체크리스트를 적어 주시고, 희망 시술은 <b>연장⁠·⁠펌 중 하나만</b> 골라 주세요.</p>
   <p>맨 아래 시술동의서를 읽으신 뒤 <b>동의 체크</b>와 <b>손가락 서명</b>까지 마치면 제출하실 수 있어요.</p>
   <div class="note">제출하신 내용은 시술 전 확인용으로 채린 디자이너에게 전달됩니다.</div>
 </section>
@@ -208,7 +209,7 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
         <input class="text" id="btime" name="예약 시술 시간" type="time" required>
       </div>
     </div>
-    <p class="hint" style="margin:-8px 0 0">예약하신 시술 날짜와 시간을 적어 주세요.</p>
+    <p class="hint" style="margin:8px 0 0">예약하신 시술 날짜와 시간을 적어 주세요.</p>
   </div>
 </section>
 
@@ -218,13 +219,13 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
     <p class="hint" style="margin:-6px 0 12px"><b>지금 본인에게 해당되는 항목을 모두 체크</b>해 주세요. <b>해당되는 항목이 없으면 아무것도 체크하지 않고</b> 그대로 진행하시면 됩니다.</p>
 
     <div class="checks">
-      <label class="check"><input type="checkbox" data-group="check" value="과거 속눈썹 연장·펌 시술 경험 및 이상 반응"><span>과거 속눈썹 연장 또는 펌 시술을 받은 적이 있으며, 그때 눈 시림·알러지·가려움 등 이상 반응이 있었던 적이 있다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="눈·눈꺼풀 얇고 민감, 6개월 내 안과·눈꺼풀 시술"><span>눈과 눈꺼풀이 얇고 민감한 편이거나, 최근 6개월 이내 안과 수술(라식·라섹·백내장 등) 또는 눈꺼풀 시술(쌍꺼풀·필러·보톡스 등)을 받은 적이 있다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="알러지 체질·예민한 피부"><span>평상시 알러지 체질(접착제·화학제품·금속 등)이거나 피부가 예민한 편이다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="1개월 내 안과 질환 치료 또는 현재 증상"><span>최근 1개월 이내 안과 질환(결막염·다래끼·안구건조증 악화 등) 치료를 받았거나 지금 증상이 있다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="눈가 자주 비빔, 충혈·눈물"><span>평상시 눈가를 자주 비비는 습관이 있거나, 쉽게 충혈되거나 눈물이 나는 편이다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="임신·수유 중, 장시간 눕기 어려움"><span>현재 임신 중이거나 수유 중이며, 시술 시 장시간 누워 있는 자세가 어렵다.</span></label>
-      <label class="check"><input type="checkbox" data-group="check" value="눈 염증·상처, 시술 당일 렌즈 착용"><span>눈에 염증이나 상처가 있거나, 시술 당일 콘택트렌즈를 착용하고 방문했다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="과거 속눈썹 연장⁠·⁠펌 시술 경험 및 이상 반응"><span>과거 속눈썹 연장 또는 펌 시술을 받은 적이 있으며, 그때 눈 시림⁠·⁠알러지⁠·⁠가려움 등 이상 반응이 있었던 적이 있다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="눈⁠·⁠눈꺼풀 얇고 민감, 6개월 내 안과⁠·⁠눈꺼풀 시술"><span>눈과 눈꺼풀이 얇고 민감한 편이거나, 최근 6개월 이내 안과 수술(라식⁠·⁠라섹⁠·⁠백내장 등) 또는 눈꺼풀 시술(쌍꺼풀⁠·⁠필러⁠·⁠보톡스 등)을 받은 적이 있다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="알러지 체질⁠·⁠예민한 피부"><span>평상시 알러지 체질(접착제⁠·⁠화학제품⁠·⁠금속 등)이거나 피부가 예민한 편이다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="1개월 내 안과 질환 치료 또는 현재 증상"><span>최근 1개월 이내 안과 질환(결막염⁠·⁠다래끼⁠·⁠안구건조증 악화 등) 치료를 받았거나 지금 증상이 있다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="눈가 자주 비빔, 충혈⁠·⁠눈물"><span>평상시 눈가를 자주 비비는 습관이 있거나, 쉽게 충혈되거나 눈물이 나는 편이다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="임신⁠·⁠수유 중, 장시간 눕기 어려움"><span>현재 임신 중이거나 수유 중이며, 시술 시 장시간 누워 있는 자세가 어렵다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="눈 염증⁠·⁠상처, 시술 당일 렌즈 착용"><span>눈에 염증이나 상처가 있거나, 시술 당일 콘택트렌즈를 착용하고 방문했다.</span></label>
     </div>
 
     <p class="caution">체크한 내용은 시술 전 확인용입니다. <b>해당되는 항목이 있으면 시술 전에 꼭 말씀해 주세요.</b> 체크하지 않았거나 사실과 다르게 알리지 않은 내용으로 인해 발생한 문제의 책임은 본인에게 있습니다.</p>
@@ -246,7 +247,7 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
 
     <div class="policy">
       <span class="plabel">디자인 결정 안내</span>
-      <p>무료 모델 모집은 <strong>홍보·포트폴리오 촬영 목적</strong>으로 진행되므로, 시술자가 모델분의 눈매를 직접 보고 <strong>사진이 가장 잘 나오는 스타일</strong>로 판단하여 시술합니다. 시술 디자인에 대한 디테일한 개인 니즈가 있으신 경우 무료 모델 시술과는 적합하지 않을 수 있습니다.</p>
+      <p>무료 모델 모집은 <strong>홍보⁠·⁠포트폴리오 촬영 목적</strong>으로 진행되므로, 시술자가 모델분의 눈매를 직접 보고 <strong>사진이 가장 잘 나오는 스타일</strong>로 판단하여 시술합니다. 시술 디자인에 대한 디테일한 개인 니즈가 있으신 경우 무료 모델 시술과는 적합하지 않을 수 있습니다.</p>
     </div>
 
     <div class="field">
@@ -265,23 +266,23 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
       <p><span id="agreeLead">본인은</span> 채린 디자이너의 무료 모델 시술 조건과 내용을 충분히 안내받았으며, 본인의 자발적 판단과 선택에 따라 이에 신청하였습니다.</p>
 
       <h3><span class="tnum">01</span>촬영 및 초상권 동의</h3>
-      <p>시술 확인 및 포트폴리오·마케팅·홍보 목적으로 <strong>시술 부위 및 얼굴(눈매·전체 모습 등) 전·후 사진·영상 촬영</strong>이 필수로 진행되며, 촬영된 자료가 인스타그램·블로그·카페 등 SNS 및 온라인 홍보 채널에 <strong>게시·활용</strong>될 수 있음을 안내받았고 이에 <strong>전적으로 동의</strong>합니다.</p>
-      <p>신청할 때 본인이 위 촬영 및 홍보 게시 조건을 직접 확인하고 동의한 것이므로, <strong>초상권 침해, 게시 중단·삭제·수정, 금전적 보상 등 일체의 이의를 제기하지 않음</strong>에 동의합니다.</p>
+      <p>시술 확인 및 포트폴리오⁠·⁠마케팅⁠·⁠홍보 목적으로 <strong>시술 부위 및 얼굴(눈매⁠·⁠전체 모습 등) 전⁠·⁠후 사진⁠·⁠영상 촬영</strong>이 필수로 진행되며, 촬영된 자료가 인스타그램⁠·⁠블로그⁠·⁠카페 등 SNS 및 온라인 홍보 채널에 <strong>게시⁠·⁠활용</strong>될 수 있음을 안내받았고 이에 <strong>전적으로 동의</strong>합니다.</p>
+      <p>신청할 때 본인이 위 촬영 및 홍보 게시 조건을 직접 확인하고 동의한 것이므로, <strong>초상권 침해, 게시 중단⁠·⁠삭제⁠·⁠수정, 금전적 보상 등 일체의 이의를 제기하지 않음</strong>에 동의합니다.</p>
 
       <h3><span class="tnum">02</span>시술 특성 및 디자인 기준</h3>
-      <p>무료 모델 시술은 정식 유료 시술과 달리 홍보·포트폴리오 촬영 목적으로 진행되므로 <strong>시술 시간이 더 오래 걸릴 수 있으며</strong>, 디자인은 시술자가 눈매를 보고 <strong>사진이 가장 잘 나오는 스타일로 판단하여 진행</strong>합니다.</p>
-      <p>결과물(컬·디자인·유지력·대칭 등)이나 개인차에 따른 불만족을 이유로 <strong>재시술·환불·보상 등을 요구할 수 없습니다.</strong></p>
+      <p>무료 모델 시술은 정식 유료 시술과 달리 홍보⁠·⁠포트폴리오 촬영 목적으로 진행되므로 <strong>시술 시간이 더 오래 걸릴 수 있으며</strong>, 디자인은 시술자가 눈매를 보고 <strong>사진이 가장 잘 나오는 스타일로 판단하여 진행</strong>합니다.</p>
+      <p>결과물(컬⁠·⁠디자인⁠·⁠유지력⁠·⁠대칭 등)이나 개인차에 따른 불만족을 이유로 <strong>재시술⁠·⁠환불⁠·⁠보상 등을 요구할 수 없습니다.</strong></p>
 
-      <h3><span class="tnum">03</span>알러지·안전 및 미고지 책임</h3>
-      <p>속눈썹 연장 및 펌 시술 과정에서 접착제·화학제품·테이프 등에 의한 일시적 충혈, 눈 시림, 이물감, 알러지 반응, 가모·자모 탈락이 발생할 수 있음을 고지받았습니다.</p>
-      <p>수면 부족·눈 피로·기왕력(안질환·수술 이력 등)을 고지하지 않았거나 무리하게 시술을 진행해 발생한 문제에 대해 <strong>시술자(채린 디자이너)의 민·형사상 책임이 면제</strong>됨에 동의합니다.</p>
+      <h3><span class="tnum">03</span>알러지⁠·⁠안전 및 미고지 책임</h3>
+      <p>속눈썹 연장 및 펌 시술 과정에서 접착제⁠·⁠화학제품⁠·⁠테이프 등에 의한 일시적 충혈, 눈 시림, 이물감, 알러지 반응, 가모⁠·⁠자모 탈락이 발생할 수 있음을 고지받았습니다.</p>
+      <p>수면 부족⁠·⁠눈 피로⁠·⁠기왕력(안질환⁠·⁠수술 이력 등)을 고지하지 않았거나 무리하게 시술을 진행해 발생한 문제에 대해 <strong>시술자(채린 디자이너)의 민⁠·⁠형사상 책임이 면제</strong>됨에 동의합니다.</p>
 
-      <h3><span class="tnum">04</span>환불·면책 및 최종 동의</h3>
-      <p>시술 후 어떠한 경우에도 <strong>환불·재시술·손해배상 등으로 시술자(채린 디자이너)에게 민·형사상 법적 책임을 묻지 않음</strong>에 동의합니다.</p>
-      <p>개인정보(모델명·생년월일·연락처·서명)는 시술 확인과 동의 이력 보관 목적으로만 수집·이용되며, 그 밖의 목적으로 사용하지 않습니다.</p>
+      <h3><span class="tnum">04</span>환불⁠·⁠면책 및 최종 동의</h3>
+      <p>시술 후 어떠한 경우에도 <strong>환불⁠·⁠재시술⁠·⁠손해배상 등으로 시술자(채린 디자이너)에게 민⁠·⁠형사상 법적 책임을 묻지 않음</strong>에 동의합니다.</p>
+      <p>개인정보(모델명⁠·⁠생년월일⁠·⁠연락처⁠·⁠서명)는 시술 확인과 동의 이력 보관 목적으로만 수집⁠·⁠이용되며, 그 밖의 목적으로 사용하지 않습니다.</p>
 
       <div class="closing">
-        <p>본인은 위 시술동의서·초상권·면책 조항 전체를 충분히 읽고 숙지하였으며, 본인의 자발적 판단과 선택에 따라 시술 진행에 동의합니다.</p>
+        <p>본인은 위 시술동의서⁠·⁠초상권⁠·⁠면책 조항 전체를 충분히 읽고 숙지하였으며, 본인의 자발적 판단과 선택에 따라 시술 진행에 동의합니다.</p>
       </div>
 
       <label class="agree">
