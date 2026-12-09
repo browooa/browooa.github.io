@@ -5,7 +5,9 @@
 </head><body>
 <iframe id="f" title="preview"></iframe>
 <script>
-var q = new URLSearchParams(location.search).get('p');
-document.getElementById('f').src = (q === 'chaerin') ? 'https://browooa.github.io/consent/chaerin/' : 'https://browooa.github.io/consent/';
+var q = new URLSearchParams(location.search);
+var v = q.get('v') || String(Date.now());
+var base = (q.get('p') === 'chaerin') ? 'https://browooa.github.io/consent/chaerin/' : 'https://browooa.github.io/consent/';
+document.getElementById('f').src = base + '?v=' + v;
 </script>
 </body></html>
