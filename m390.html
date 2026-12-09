@@ -1,13 +1,48 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>390 preview</title>
-<style>html,body{margin:0;padding:0;background:#E9E4DA}iframe{display:block;width:390px;height:5600px;border:0;background:#F7F4EE}</style>
+<style>html,body{margin:0;padding:0;background:#E9E4DA}iframe{display:block;width:390px;height:5600px;border:0;background:#F7F4EE}img{display:block;width:1240px;background:#FFFDF7}</style>
 </head><body>
 <iframe id="f" title="preview"></iframe>
 <script>
-var q = new URLSearchParams(location.search);
-var v = q.get('v') || String(Date.now());
-var base = (q.get('p') === 'chaerin') ? 'https://browooa.github.io/consent/chaerin/' : 'https://browooa.github.io/consent/';
-document.getElementById('f').src = base + '?v=' + v;
+const q = new URLSearchParams(location.search);
+const v = q.get('v') || String(Date.now());
+const base = (q.get('p') === 'chaerin') ? 'https://browooa.github.io/consent/chaerin/' : 'https://browooa.github.io/consent/';
+const f = document.getElementById('f');
+f.src = base + '?v=' + v;
+if (q.get('doc')) {
+  f.addEventListener('load', () => {
+    const w = f.contentWindow, d = f.contentDocument;
+    const set = (id, val) => { const el = d.getElementById(id); if (!el) return; el.value = val; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); };
+    set('name', '김이슬');
+    set('birth', '1998.07.14');
+    set('tel', '010-2345-6789');
+    set('bdate', '2026-12-20');
+    set('btime', '14:30');
+    const boxes = d.querySelectorAll('.check input');
+    if (boxes[1]) boxes[1].checked = true;
+    if (boxes[4]) boxes[4].checked = true;
+    const r0 = d.querySelector('input[name="시술선택"][value="속눈썹 연장"]');
+    if (r0) { r0.checked = true; r0.dispatchEvent(new Event('change', {bubbles:true})); }
+    set('memo', '눈꺼풀이 얇고 눈이 자주 건조해요. 3주 뒤 중요한 일정이 있어요.');
+    const c = d.getElementById('sig');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      const pt = (t, x, y) => c.dispatchEvent(new PointerEvent(t, {clientX: r.left + x, clientY: r.top + y, bubbles: true, pointerId: 1, isPrimary: true}));
+      const pts = [[40,112],[62,84],[80,62],[96,70],[102,96],[112,120],[128,108],[142,76],[156,60],[170,72],[180,96],[196,118],[212,104]];
+      pt('pointerdown', pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) pt('pointermove', pts[i][0], pts[i][1]);
+      pt('pointerup', pts[pts.length-1][0], pts[pts.length-1][1]);
+    }
+    setTimeout(() => {
+      const url = w.buildConsentDocumentPng().toDataURL('image/png');
+      document.body.innerHTML = '';
+      const img = document.createElement('img');
+      img.id = 'doc'; img.src = url;
+      document.body.appendChild(img);
+      document.title = 'doc-ready';
+    }, 400);
+  });
+}
 </script>
 </body></html>

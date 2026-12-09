@@ -359,6 +359,8 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
   <input type="hidden" name="시술동의" id="fAgree">
   <input type="hidden" name="서명일자" id="fDate">
   <input type="file" name="서명" id="fFile" accept="image/png" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <input type="file" name="전체동의서" id="fDoc" accept="image/png" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <textarea name="동의서_전문_확인" id="fTermsText" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></textarea>
   <textarea name="서명이미지(base64)" id="fDataUrl" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></textarea>
 </form>
 
@@ -468,7 +470,7 @@ window.addEventListener('load',()=>{setupCanvas();lastW=canvas.getBoundingClient
 setupCanvas();
 
 /* ---------- 4. 서명 PNG 만들기 (여백 잘라내기) ---------- */
-function trimmedCanvas(){
+function trimmedCanvas(withPaper){
   const w=canvas.width,h=canvas.height;
   let data;
   try{data=ctx.getImageData(0,0,w,h).data;}catch(_){return null;}
@@ -488,12 +490,12 @@ function trimmedCanvas(){
   const out=document.createElement('canvas');
   out.width=maxX-minX+1;out.height=maxY-minY+1;
   const o=out.getContext('2d');
-  o.fillStyle='#FFFFFF';o.fillRect(0,0,out.width,out.height);
+  if(withPaper){o.fillStyle='#FFFFFF';o.fillRect(0,0,out.width,out.height);}
   o.drawImage(canvas,minX,minY,out.width,out.height,0,0,out.width,out.height);
   return out;
 }
 function canvasPng(){
-  const t=trimmedCanvas();
+  const t=trimmedCanvas(true);
   if(!t)return null;
   try{return t.toDataURL('image/png');}catch(_){return null;}
 }
@@ -506,7 +508,262 @@ function dataUrlToBlob(url){
   return new Blob([u8],{type:mime});
 }
 
-/* ---------- 5. 제출 전 값 정리 + 서명 첨부 ---------- */
+/* ---------- 4.5 제출 시 함께 보낼 '전체 동의서 한 장' 이미지 ---------- */
+const DOC_W=1240, DOC_PAD=76, DOC_CW=DOC_W-DOC_PAD*2;
+const DK='#1B1917', DS='#6C655C', DP='#7E6334', DL='rgba(27,25,23,.2)';
+const DF='25px "Noto Sans KR",sans-serif', DB='600 25px "Noto Sans KR",sans-serif';
+const DLH=42;
+
+function richOf(el){
+  let s='';const bold=[];
+  (function walk(node,b){
+    const kids=node.childNodes;
+    for(let i=0;i<kids.length;i++){
+      const n=kids[i];
+      if(n.nodeType===3){
+        const t=n.textContent.replace(/\s+/g,' ');
+        for(let k=0;k<t.length;k++){s+=t[k];bold.push(b);}
+      }else if(n.nodeType===1){
+        const fw=parseInt(getComputedStyle(n).fontWeight,10)||400;
+        walk(n,b||fw>=600||n.tagName==='STRONG'||n.tagName==='B');
+      }
+    }
+  })(el,false);
+  return {s:s,bold:bold};
+}
+function runW(g,s,bold,a,b,f1,f2){
+  let w=0,i=a;
+  while(i<b){
+    const bo=bold[i];let j=i;
+    while(j<b&&bold[j]===bo)j++;
+    g.font=bo?f2:f1;
+    w+=g.measureText(s.slice(i,j)).width;
+    i=j;
+  }
+  return w;
+}
+function wrapRich(g,s,bold,maxW,f1,f2){
+  const idx=[];const re=/\S+/g;let m;
+  while((m=re.exec(s))){idx.push(m.index);idx.push(m.index+m[0].length);}
+  const out=[];
+  if(!idx.length)return out;
+  let a=idx[0],b=idx[1];
+  for(let i=2;i<idx.length;i+=2){
+    const cand=idx[i+1];
+    if(runW(g,s,bold,a,cand,f1,f2)<=maxW){b=cand;}
+    else{out.push([a,b]);a=idx[i];b=idx[i+1];}
+  }
+  out.push([a,b]);
+  const fin=[];
+  for(const [p,q] of out){
+    if(runW(g,s,bold,p,q,f1,f2)<=maxW){fin.push([p,q]);continue;}
+    let i=p;
+    while(i<q){
+      let j=i+1,last=i+1;
+      while(j<=q&&runW(g,s,bold,i,j,f1,f2)<=maxW){last=j;j++;}
+      if(last===i)last=i+1;
+      fin.push([i,last]);i=last;
+    }
+  }
+  return fin;
+}
+function drawRich(g,s,bold,a,b,x,y,f1,f2){
+  let i=a;
+  while(i<b){
+    const bo=bold[i];let j=i;
+    while(j<b&&bold[j]===bo)j++;
+    g.font=bo?f2:f1;
+    const t=s.slice(i,j);
+    g.fillText(t,x,y);
+    x+=g.measureText(t).width;
+    i=j;
+  }
+  return x;
+}
+function fmtDateKr(v){
+  if(!v)return '-';
+  const p=String(v).split('-');
+  if(p.length!==3)return v;
+  return p[0]+'. '+Number(p[1])+'. '+Number(p[2])+'.';
+}
+function fmtTimeKr(v){
+  if(!v)return '-';
+  const p=String(v).split(':');
+  if(p.length<2)return v;
+  const h=Number(p[0]);
+  return (h<12?'오전':'오후')+' '+(h%12||12)+':'+p[1];
+}
+function termsPlainText(){
+  const t=document.querySelector('.terms');
+  const out=[];
+  [...t.children].forEach(ch=>{
+    if(ch.classList.contains('agree'))return;
+    const txt=(ch.textContent||'').replace(/\s+/g,' ').trim();
+    if(txt)out.push(txt);
+  });
+  return out.join('\n\n');
+}
+function buildConsentDocumentPng(){
+  const raw=document.createElement('canvas');
+  raw.width=DOC_W;raw.height=6400;
+  const g=raw.getContext('2d');
+  g.fillStyle='#FFFDF7';g.fillRect(0,0,DOC_W,raw.height);
+  g.textBaseline='top';g.textAlign='left';g.fillStyle=DK;
+
+  const who=((document.querySelector('.top .who-name')||{}).textContent||'').trim();
+  let y=DOC_PAD;
+  g.textAlign='center';
+  g.font='33px "Gowun Batang","Noto Sans KR",serif';
+  g.fillText(who+' 무료모델 시술 동의서',DOC_W/2,y);
+  y+=48;
+  g.font='15px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+  g.fillText('BROW & LASH ⁠·⁠ FREE MODEL CONSENT',DOC_W/2,y);
+  y+=34;
+  g.textAlign='left';
+  const rule=()=>{g.strokeStyle=DL;g.lineWidth=1;g.beginPath();g.moveTo(DOC_PAD,y+.5);g.lineTo(DOC_W-DOC_PAD,y+.5);g.stroke();};
+  rule();
+  y+=34;
+
+  const head=(label)=>{
+    g.font='600 24px "Noto Sans KR",sans-serif';
+    g.fillStyle=DK;
+    g.fillText(label,DOC_PAD,y);
+    y+=36;
+  };
+  const para=(el,extra)=>{
+    const r=richOf(el);
+    const lines=wrapRich(g,r.s,r.bold,DOC_CW,DF,DB);
+    for(const [a,b] of lines){
+      if(!r.s.slice(a,b).trim())continue;
+      drawRich(g,r.s,r.bold,a,b,DOC_PAD,y,DF,DB);
+      y+=DLH;
+    }
+    y+=extra||0;
+  };
+  const kv=(items)=>{
+    let x=DOC_PAD;
+    for(const [k,v] of items){
+      g.font='17px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+      g.fillText(k,x,y+5);
+      const kw=g.measureText(k).width+12;
+      g.font=DF;g.fillStyle=DK;
+      g.fillText(String(v||'-'),x+kw,y,DOC_CW/2-kw-10);
+      x+=DOC_CW/2;
+    }
+    y+=44;
+  };
+
+  const bdate=document.getElementById('bdate');
+  const btime=document.getElementById('btime');
+
+  head('Ⅰ. 기본 정보');
+  kv([['모델명',nameInput.value.trim()],['생년월일',document.getElementById('birth').value.trim()]]);
+  kv([['연락처',document.getElementById('tel').value.trim()],['예약 시술',fmtDateKr(bdate.value)+' '+fmtTimeKr(btime.value)]]);
+  kv([['서명일자',fmtDateKr(dateEl.value)],['동의서 종류','무료모델 시술 동의서']]);
+  y+=8;
+
+  head('Ⅱ. 건강 및 주의사항 체크리스트');
+  const checks=[...document.querySelectorAll('.checks .check')];
+  for(const label of checks){
+    const box=label.querySelector('input');
+    const span=label.querySelector('span')||label;
+    const r=richOf(span);
+    const lines=wrapRich(g,r.s,r.bold,DOC_CW-46,DF,DB);
+    const top=y;
+    g.strokeStyle='rgba(27,25,23,.55)';g.lineWidth=2;
+    g.strokeRect(DOC_PAD,top+5,22,22);
+    if(box&&box.checked){
+      g.beginPath();
+      g.moveTo(DOC_PAD+4.5,top+16);
+      g.lineTo(DOC_PAD+10,top+21.5);
+      g.lineTo(DOC_PAD+18.5,top+8.5);
+      g.strokeStyle=DK;g.lineWidth=2.8;g.stroke();
+    }
+    for(const [a,b] of lines){
+      drawRich(g,r.s,r.bold,a,b,DOC_PAD+44,y,DF,DB);
+      y+=DLH;
+    }
+    y+=10;
+  }
+  y+=8;
+
+  head('Ⅲ. 희망 시술 및 상담');
+  kv([['시술 선택',picked('시술').join(', ')||'미선택']]);
+  const memo=document.getElementById('memo').value.trim();
+  g.font='17px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+  g.fillText('현재 눈 상태 메모',DOC_PAD,y);
+  y+=30;
+  if(memo){
+    const r={s:memo,bold:new Array(memo.length).fill(false)};
+    const lines=wrapRich(g,r.s,r.bold,DOC_CW,DF,DB);
+    for(const [a,b] of lines){drawRich(g,r.s,r.bold,a,b,DOC_PAD,y,DF,DB);y+=DLH;}
+  }else{
+    g.font=DF;g.fillStyle=DK;g.fillText('-',DOC_PAD,y);y+=DLH;
+  }
+  y+=12;
+
+  head('Ⅳ. 시술동의서');
+  const termsEl=document.querySelector('.terms');
+  [...termsEl.children].forEach(ch=>{
+    if(ch.classList.contains('agree'))return;
+    if(ch.tagName==='H3'){
+      y+=12;
+      rule();
+      y+=18;
+      const t=(ch.textContent||'').replace(/\s+/g,' ').trim().replace(/^(\d{2})\s*/,'$1  ');
+      g.font='600 23px "Noto Sans KR",sans-serif';
+      g.fillStyle=DP;
+      g.fillText(t,DOC_PAD,y);
+      y+=36;
+      return;
+    }
+    const p=ch.tagName==='P'?ch:ch.querySelector&&ch.querySelector('p');
+    if(p){g.fillStyle=DK;para(p,6);}
+  });
+
+  y+=14;
+  rule();
+  y+=28;
+
+  const sig=trimmedCanvas(false);
+  const sigBase=y+150;
+  g.strokeStyle='rgba(27,25,23,.45)';g.lineWidth=1;
+  g.beginPath();g.moveTo(DOC_PAD+70,sigBase+.5);g.lineTo(DOC_PAD+490,sigBase+.5);g.stroke();
+  g.font='17px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+  g.fillText('서명',DOC_PAD,sigBase-40);
+  if(sig){
+    let sw=Math.min(400,sig.width);
+    let sh=sig.height*(sw/sig.width);
+    if(sh>130){sh=130;sw=sig.width*(sh/sig.height);}
+    g.drawImage(sig,DOC_PAD+78,sigBase-sh-6,sw,sh);
+  }
+  y=sigBase+20;
+  g.font=DF;g.fillStyle=DK;
+  g.fillText('서명일자  '+fmtDateKr(dateEl.value),DOC_PAD,y);
+  y+=48;
+
+  rule();
+  y+=18;
+  const foot=((document.querySelector('.foot')||{}).innerText||'').trim();
+  g.font='15px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+  foot.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    g.fillText(line,DOC_PAD,y);y+=24;
+  });
+  let stamp='';
+  try{stamp=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});}catch(_){stamp=dateEl.value;}
+  g.fillText('문서 생성 '+stamp,DOC_PAD,y);
+  y+=30;
+
+  const h=Math.min(raw.height,Math.ceil(y+DOC_PAD-24));
+  const out=document.createElement('canvas');
+  out.width=DOC_W;out.height=h;
+  const o=out.getContext('2d');
+  o.drawImage(raw,0,0,DOC_W,h,0,0,DOC_W,h);
+  return out;
+}
+window.buildConsentDocumentPng=buildConsentDocumentPng; /* 배포본 검증용 */
+
+/* ---------- 5. 제출 전 값 정리 + 서명⁠·⁠문서 첨부 ---------- */
 const form=document.getElementById('consent');
 const btn=document.getElementById('send');
 const errBox=document.getElementById('err');
@@ -552,6 +809,10 @@ form.addEventListener('submit',e=>{
   const png=canvasPng();
   if(!png){fail('서명을 한 번 더 써 주세요.',canvas);return;}
 
+  /* 전체 동의서 한 장 이미지 */
+  let docUrl=null;
+  try{docUrl=buildConsentDocumentPng().toDataURL('image/png');}catch(_){docUrl=null;}
+
   fill('fName',nameInput.value.trim());
   fill('fBirth',document.getElementById('birth').value.trim());
   fill('fTel',document.getElementById('tel').value.trim());
@@ -562,7 +823,9 @@ form.addEventListener('submit',e=>{
   fill('fMemo',document.getElementById('memo').value.trim());
   fill('fAgree','동의함');
   fill('fDate',dateEl.value);
-  fill('fSubject','[브로우아] 무료모델 시술 동의서 – '+nameInput.value.trim());
+  fill('fTermsText',termsPlainText());
+  const when=fmtDateKr(document.getElementById('bdate').value)+' '+fmtTimeKr(document.getElementById('btime').value);
+  fill('fSubject','[브로우아] 무료모델 시술 동의서 – '+nameInput.value.trim()+' ('+when+')');
 
   btn.setAttribute('aria-busy','true');
   btn.disabled=true;
@@ -580,6 +843,17 @@ form.addEventListener('submit',e=>{
   if(!attached){
     /* DataTransfer 를 지원하지 않는 아주 오래된 브라우저: 첨부 대신 data URL 로 남기기 */
     document.getElementById('fDataUrl').value=png;
+  }
+
+  /* 전체 동의서 문서 발첨 */
+  if(docUrl){
+    const safe=(nameInput.value.trim()||'model').replace(/[\\/:*?"<>|\s]+/g,'');
+    const docName='consent-'+dateEl.value.replace(/-/g,'')+'-'+safe+'.png';
+    try{
+      const dt2=new DataTransfer();
+      dt2.items.add(new File([dataUrlToBlob(docUrl)],docName,{type:'image/png'}));
+      document.getElementById('fDoc').files=dt2.files;
+    }catch(_){}
   }
   form.submit();
 });
