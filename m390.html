@@ -7,6 +7,6 @@
 <script>
 var q=new URLSearchParams(location.search);
 var base=(q.get('p')==='chaerin')?'https://browooa.github.io/consent/chaerin/':'https://browooa.github.io/consent/';
-document.getElementById('f').src=base+'?v='+(q.get('v')||String(Date.now()));
+document.getElementById('f').src=base+'?'+(q.get('sent')?'sent=1&':'')+'v='+(q.get('v')||String(Date.now()));
 </script>
 </body></html>
