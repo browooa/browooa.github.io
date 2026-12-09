@@ -720,6 +720,19 @@ function buildConsentDocumentPng(){
     if(p){g.fillStyle=DK;para(p,6);}
   });
 
+  /* 동의 체크 */
+  y+=4;
+  g.strokeStyle='rgba(27,25,23,.55)';g.lineWidth=2;
+  g.strokeRect(DOC_PAD,y+4,22,22);
+  g.beginPath();
+  g.moveTo(DOC_PAD+4.5,y+15);
+  g.lineTo(DOC_PAD+10,y+20.5);
+  g.lineTo(DOC_PAD+18.5,y+7.5);
+  g.strokeStyle=DK;g.lineWidth=2.8;g.stroke();
+  g.font=DF;g.fillStyle=DK;
+  g.fillText('위 시술동의서 내용을 모두 읽고 이에 동의합니다.',DOC_PAD+44,y);
+  y+=DLH+22;
+
   y+=14;
   rule();
   y+=28;
@@ -744,16 +757,17 @@ function buildConsentDocumentPng(){
   rule();
   y+=18;
   const foot=((document.querySelector('.foot')||{}).innerText||'').trim();
-  g.font='15px "Noto Sans KR",sans-serif';g.fillStyle=DS;
+  g.font='16px "Noto Sans KR",sans-serif';g.fillStyle=DS;
   foot.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>{
-    g.fillText(line,DOC_PAD,y);y+=24;
+    g.fillText(line,DOC_PAD,y);y+=26;
   });
   let stamp='';
   try{stamp=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});}catch(_){stamp=dateEl.value;}
+  y+=6;
   g.fillText('문서 생성 '+stamp,DOC_PAD,y);
-  y+=30;
+  y+=26;
 
-  const h=Math.min(raw.height,Math.ceil(y+DOC_PAD-24));
+  const h=Math.min(raw.height,Math.ceil(y+DOC_PAD));
   const out=document.createElement('canvas');
   out.width=DOC_W;out.height=h;
   const o=out.getContext('2d');
