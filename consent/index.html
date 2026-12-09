@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>무료모델 시술 동의서 | BROWOOA</title>
+<meta name="description" content="브로우아 목동본점 무료모델 시술 동의서. 시술 전 확인 사항을 작성하고 손가락 서명으로 제출해 주세요.">
+<meta name="theme-color" content="#F7F4EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료모델 시술 동의서 | BROWOOA">
+<meta property="og:description" content="시술 전 확인 사항을 작성하고 서명해 주세요. 브로우아 눈썹&속눈썹 목동본점.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* VOICE: 종이 동의서를 그대로 옮긴 담백한 문장, 앞뒤에 붙이는 안내만 원장님 말투
+   IDEA: 시술 전에 건네는 한 장의 동의서 (card stock)
+   PICTURE: 아이보리 책상 위 카드지 한 장, 번호가 매겨진 칸과 손끝 서명란
+   COLOUR/TYPE: #F7F4EE 아이보리 · #FFFDF7 페이퍼 · #1B1917 잉크 · #7E6334 포인트 / Cormorant Garamond + Gowun Batang + Noto Sans KR
+   LAYOUT: 워드마크 → 안내 카드 → [기본 정보] → [체크리스트] → [희망 시술] → [시술동의서] → [서명] → 제출 */
+:root{--bg:#F7F4EE;--paper:#FFFDF7;--ink:#1B1917;--sub:#6C655C;--line:rgba(27,25,23,.16);--point:#7E6334;--butter:#F3E7BE}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.batang{font-family:'Gowun Batang','Noto Sans KR',serif}
+a{color:inherit}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:clamp(26px,6vw,64px) clamp(15px,5vw,28px) 56px;position:relative}
+
+/* header */
+.top{text-align:center;padding:0 0 clamp(18px,3vw,26px)}
+.top .mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,5.4vw,34px);line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.top .rule{width:28px;height:1px;background:var(--ink);margin:16px auto 14px;opacity:.5}
+.top .kind{font-size:11px;letter-spacing:.3em;color:var(--sub);text-transform:uppercase}
+
+/* paper card */
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 rgba(27,25,23,.04),0 18px 40px -28px rgba(27,25,23,.35);padding:clamp(20px,5.2vw,38px);position:relative}
+.card+.card{margin-top:clamp(14px,2.6vw,20px)}
+
+/* intro */
+.intro p{margin:0 0 12px;font-size:15px;line-height:1.9;color:#2B2723;text-wrap:pretty}
+.intro p:last-child{margin-bottom:0}
+.intro h1{font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:400;font-size:clamp(21px,5.4vw,26px);line-height:1.5;letter-spacing:-.02em;margin:0 0 14px;text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.intro .sub{text-align:center;font-size:11.5px;letter-spacing:.24em;color:var(--sub);text-transform:uppercase;margin:0 0 16px}
+.intro .note{margin-top:16px;padding:13px 15px;background:rgba(126,99,52,.05);border-left:2px solid rgba(126,99,52,.35);font-size:13px;line-height:1.8;color:#4A443B}
+
+/* section head */
+.sec{margin:0 0 clamp(18px,3vw,24px)}
+.sec:last-child{margin-bottom:0}
+.sechead{display:flex;align-items:center;gap:10px;margin:0 0 clamp(16px,2.6vw,22px);padding-bottom:11px;border-bottom:1px solid var(--ink)}
+.sechead .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;line-height:1;color:var(--point);letter-spacing:.04em}
+.sechead h2{font-size:15.5px;font-weight:500;margin:0;letter-spacing:.01em}
+.sechead .tag{margin-inline-start:auto;font-size:10.5px;letter-spacing:.08em;color:var(--point);border:1px solid rgba(126,99,52,.4);border-radius:999px;padding:1px 8px;font-weight:400;white-space:nowrap}
+.sechead .tag.opt{color:var(--sub);border-color:var(--line)}
+
+/* fields */
+.field{margin:0 0 clamp(20px,3vw,26px)}
+.field:last-child{margin-bottom:0}
+.field>label,.field .qlabel{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15px;font-weight:500;line-height:1.5}
+.hint{display:block;margin:-2px 0 9px;font-size:12.5px;color:var(--sub);line-height:1.65;font-weight:400}
+.text{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;transition:border-color .2s}
+.text::placeholder{color:#A79E90;font-size:15px}
+.text:focus{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+textarea.text{min-height:96px;border:1px solid var(--line);padding:12px 13px;background:#FFFEFB;resize:vertical;line-height:1.8}
+textarea.text:focus{border-color:var(--ink);box-shadow:none}
+.row{display:grid;gap:clamp(16px,3vw,22px)}
+@media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);background:#FFFEFB;font-size:14px;line-height:1.3;color:#3B3630;cursor:pointer;transition:background .18s,border-color .18s,color .18s;user-select:none;-webkit-tap-highlight-color:transparent}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip.on,.chip:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:has(input:focus-visible){outline:2px solid var(--point);outline-offset:2px}
+.group{padding:0;border:0;margin:0 0 clamp(20px,3vw,26px)}
+.group:last-child{margin-bottom:0}
+.group>legend{display:block;padding:0;margin:0 0 8px;font-size:14px;font-weight:500;color:#3B3630}
+.group>legend .cnum{font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;color:var(--point);margin-right:7px}
+
+/* curl preview */
+.curls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.curl{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;border:1px solid var(--line);background:#FFFEFB;cursor:pointer;transition:background .18s,border-color .18s,color .18s;-webkit-tap-highlight-color:transparent}
+.curl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.curl svg{display:block;width:34px;height:26px;overflow:visible}
+.curl svg path{fill:none;stroke:#9A9184;stroke-width:1.4;stroke-linecap:round;transition:stroke .18s}
+.curl span{font-size:12.5px;line-height:1.2;color:#3B3630;transition:color .18s}
+.curl.on,.curl:has(input:checked){background:var(--ink);border-color:var(--ink)}
+.curl.on svg path,.curl:has(input:checked) svg path{stroke:#F3EBDD}
+.curl.on span,.curl:has(input:checked) span{color:var(--paper)}
+.curl:has(input:focus-visible){outline:2px solid var(--point);outline-offset:2px}
+
+/* check list rows */
+.checks{display:grid;gap:2px}
+.check{display:flex;align-items:flex-start;gap:11px;padding:11px 2px;border-bottom:1px solid rgba(27,25,23,.07);cursor:pointer;font-size:14.5px;line-height:1.6;color:#2B2723;-webkit-tap-highlight-color:transparent}
+.check:last-child{border-bottom:0}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;border:1px solid rgba(27,25,23,.42);background:#FFFEFB;cursor:pointer;position:relative;transition:background .16s,border-color .16s}
+.check input::after{content:'';position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--paper);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(.6);opacity:0;transition:opacity .14s,transform .14s}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{opacity:1;transform:rotate(45deg) scale(1)}
+.check input:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+
+/* terms */
+.terms{font-size:14px;line-height:1.95;color:#2B2723;letter-spacing:-.005em}
+.terms p{margin:0 0 13px;text-wrap:pretty}
+.terms p:last-child{margin-bottom:0}
+.terms .who{font-weight:500;border-bottom:1px solid rgba(27,25,23,.35);padding:0 12px;min-width:72px;display:inline-block;text-align:center;color:var(--point)}
+.terms .list{margin:4px 0 13px;padding:0;list-style:none}
+.terms .list li{position:relative;padding-left:12px;font-size:13.5px;line-height:1.85;color:#4A443B}
+.terms .list li::before{content:'·';position:absolute;left:0}
+.terms .closing{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.agree{display:flex;align-items:flex-start;gap:11px;margin-top:18px;padding:14px 15px;background:rgba(126,99,52,.06);border:1px solid rgba(126,99,52,.28);cursor:pointer;font-size:14.5px;line-height:1.7;font-weight:500;color:#3A2E17;-webkit-tap-highlight-color:transparent}
+.agree input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;border:1px solid rgba(58,46,23,.5);background:#FFFDF7;cursor:pointer;position:relative}
+.agree input::after{content:'';position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #FFFDF7;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(.6);opacity:0;transition:opacity .14s,transform .14s}
+.agree input:checked{background:var(--ink);border-color:var(--ink)}
+.agree input:checked::after{opacity:1;transform:rotate(45deg) scale(1)}
+.agree input:focus-visible{outline:2px solid var(--point);outline-offset:2px}
+
+/* signature */
+.sigwrap{margin-top:4px}
+.canvasbox{position:relative;border:1px solid rgba(27,25,23,.3);background:#FFFEFB;background-image:linear-gradient(to bottom,rgba(27,25,23,.045),rgba(27,25,23,.045));background-size:100% 1px;background-position:0 78%;background-repeat:no-repeat}
+canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crosshair}
+.sigfoot{display:flex;align-items:center;gap:10px;margin-top:9px}
+.sigfoot .cue{font-size:12.5px;color:var(--sub);line-height:1.5}
+.sigfoot .cue.done{color:var(--point)}
+.ghost{font:inherit;font-size:12.5px;color:var(--sub);background:none;border:1px solid var(--line);padding:7px 13px;min-height:38px;cursor:pointer;margin-inline-start:auto;white-space:nowrap}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+/* submit */
+.foot-note{font-size:12.5px;line-height:1.8;color:var(--sub);margin:0 0 20px;padding:13px 15px;background:rgba(126,99,52,.05);border-left:2px solid rgba(126,99,52,.35)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:1px solid var(--ink);cursor:pointer;transition:opacity .2s}
+.btn:focus-visible{outline:2px solid var(--point);outline-offset:3px}
+.btn[aria-busy=true]{opacity:.65;cursor:progress}
+.btn .arrow{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1}
+.microcopy{text-align:center;font-size:11.5px;color:var(--sub);margin:12px 0 0;line-height:1.7}
+
+/* error */
+.err{margin:16px 0 0;padding:12px 14px;border:1px solid rgba(150,60,40,.4);background:#FBEFEA;color:#6B2C1C;font-size:13.5px;line-height:1.8}
+.err[hidden]{display:none}
+
+/* done */
+.done{text-align:center;padding:clamp(8px,2vw,16px) 0 0}
+.done .stamp{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;margin:4px 0 18px;border:1px solid var(--ink);border-radius:50%;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ink)}
+.done h2{font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:400;font-size:clamp(19px,4.4vw,23px);line-height:1.6;margin:0 0 6px;letter-spacing:-.02em}
+.done .lead{font-size:15px;line-height:1.95;color:#2B2723;margin:16px 0 0;text-align:left;text-wrap:pretty}
+.callout{margin:24px 0 0;padding:16px 17px;background:var(--butter);border:1px solid rgba(126,99,52,.3);font-size:14.5px;line-height:1.85;font-weight:500;text-align:left;color:#3A2E17}
+.done .small{margin:18px 0 0;font-size:12px;color:var(--sub);line-height:1.8}
+
+/* footer */
+.foot{text-align:center;margin-top:clamp(24px,5vw,38px);font-size:11.5px;line-height:2;color:var(--sub);letter-spacing:.01em}
+.foot a{color:var(--sub);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="mark">Browooa</div>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="kind">Free Model · Consent</div>
+</header>
+
+<noscript><div class="card" style="margin-bottom:16px"><p style="margin:0;font-size:14px;line-height:1.85">이 동의서는 서명과 제출에 스크립트를 사용합니다. 브라우저에서 JavaScript를 켜 주시거나, 원장님께 말씀해 주세요.</p></div></noscript>
+
+<div id="formArea">
+
+<section class="card intro" aria-label="동의서 안내">
+  <h1>무료모델 시술 동의서</h1>
+  <p class="sub">Brow &amp; Lash · Mokdong</p>
+  <p>모델으로 참여해 주셔서 감사합니다. 시술 전 확인을 위해 아래 내용을 적어 주세요. 3분이면 충분해요.</p>
+  <p>기본 정보와 체크리스트는 꼭 적어 주시고, 희망 시술은 <b>원하시는 항목만</b> 체크해 주세요. <b>시술 종류·디자인은 샵에 오셔서 상담 후 결정하셔도 됩니다.</b></p>
+  <p>맨 아래 시술동의서를 읽으신 뒤 <b>동의 체크</b>와 <b>손가락 서명</b>까지 마치면 제출하실 수 있어요.</p>
+  <div class="note">제출하신 내용은 원장님이 시술 전 확인용으로 받아보게 됩니다. 작성이 어려운 부분은 비워 두시고 오셔서 함께 정해도 괜찮아요.</div>
+</section>
+
+<section class="card" aria-label="기본 정보">
+  <div class="sec">
+    <div class="sechead"><span class="num">I</span><h2>기본 정보</h2><span class="tag">필수</span></div>
+
+    <div class="field">
+      <label for="name">모델명</label>
+      <input class="text" id="name" name="모델명" type="text" placeholder="이름을 적어주세요" required autocomplete="name">
+    </div>
+
+    <div class="row two">
+      <div class="field">
+        <label for="birth">생년월일</label>
+        <input class="text" id="birth" name="생년월일" type="text" inputmode="numeric" placeholder="예: 1995.03.21" required autocomplete="bday">
+      </div>
+      <div class="field">
+        <label for="tel">연락처</label>
+        <input class="text" id="tel" name="연락처" type="tel" inputmode="tel" placeholder="010-0000-0000" required autocomplete="tel">
+      </div>
+    </div>
+
+    <fieldset class="group" id="visitGroup">
+      <legend>방문경로</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="visit" value="SNS"><span>SNS</span></label>
+        <label class="chip"><input type="checkbox" data-group="visit" value="검색"><span>검색</span></label>
+        <label class="chip"><input type="checkbox" data-group="visit" value="간판"><span>간판</span></label>
+        <label class="chip"><input type="checkbox" data-group="visit" value="전단지"><span>전단지</span></label>
+        <label class="chip"><input type="checkbox" data-group="visit" value="추천인"><span>추천인</span></label>
+      </div>
+      <div class="field" id="refWrap" hidden style="margin:12px 0 0">
+        <input class="text" id="ref" name="추천인" type="text" placeholder="추천해 주신 분 이름을 적어주세요">
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="card" aria-label="체크리스트">
+  <div class="sec">
+    <div class="sechead"><span class="num">II</span><h2>Check list</h2><span class="tag opt">해당 사항 체크</span></div>
+    <p class="hint" style="margin:-6px 0 10px">해당되는 항목을 모두 체크해 주세요. 없으면 넘어가셔도 됩니다.</p>
+
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-group="check" value="과거 속눈썹 연장 및 펌 시술을 받은 적이 있다"><span>과거 속눈썹 연장 및 펌 시술을 받으신 경험이 있다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="눈과 눈꺼풀이 얇고 민감한 편이다"><span>눈과 눈꺼풀이 얇고 민감한 편이다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="평상시 알러지 체질이며 피부가 예민한 편이다"><span>평상시 알러지 체질이며 피부가 예민한 편이다.</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="최근 안과 치료를 받은 적 있거나 지금 받고 있다(결막염, 라식 등)"><span>최근 안과 치료를 받은 적 있거나 지금 받고 있다.(결막염, 라식 등)</span></label>
+      <label class="check"><input type="checkbox" data-group="check" value="평상시 눈가를 자주 비비거나 충혈이 된다"><span>평상시 눈가를 자주 비비거나 충혈이 된다.</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-label="희망 시술 및 상담 내역">
+  <div class="sec">
+    <div class="sechead"><span class="num">III</span><h2>희망 시술 및 상담 내역</h2><span class="tag opt">선택</span></div>
+    <p class="hint" style="margin:-6px 0 16px">시술 종류·디자인은 샵에 오셔서 상담 후 결정하셔도 되며, 원하시는 항목만 미리 체크해 주세요.</p>
+
+    <h3 class="batang" style="font-size:15px;font-weight:400;margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid rgba(27,25,23,.1);letter-spacing:.01em">속눈썹 연장</h3>
+
+    <fieldset class="group">
+      <legend><span class="cnum">01</span>컬</legend>
+      <div class="curls">
+        <label class="curl"><input type="checkbox" data-group="연장 컬" value="JC컬"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 24 L15 15 L20 9"/><path d="M20 9 C24 5 28 5 29 8"/></svg><span>JC컬</span></label>
+        <label class="curl"><input type="checkbox" data-group="연장 컬" value="C컬"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 24 C10 22 20 16 26 3"/></svg><span>C컬</span></label>
+        <label class="curl"><input type="checkbox" data-group="연장 컬" value="CC컬"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 24 C13 23 27 18 28 5"/></svg><span>CC컬</span></label>
+        <label class="curl"><input type="checkbox" data-group="연장 컬" value="D+컬"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 24 C15 24 30 21 30 8 C30 2 24 1 22 5"/></svg><span>D+컬</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span class="cnum">02</span>모</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="연장 모" value="블랙"><span>블랙</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 모" value="다크브라운"><span>다크브라운</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 모" value="특수컬"><span>특수컬</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 모" value="더블볼륨"><span>더블볼륨</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 모" value="마스카라연장"><span>마스카라연장</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span class="cnum">03</span>두께</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="연장 두께" value="0.15"><span>0.15</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 두께" value="0.20"><span>0.20</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span class="cnum">04</span>길이</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="8"><span>8</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="9"><span>9</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="10"><span>10</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="11"><span>11</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="12"><span>12</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 길이" value="13"><span>13</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span class="cnum">05</span>디자인</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="연장 디자인" value="자연스러운 디자인"><span>자연스러운 디자인</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 디자인" value="눈매가 길어보이는 디자인"><span>눈매가 길어보이는 디자인</span></label>
+        <label class="chip"><input type="checkbox" data-group="연장 디자인" value="과감하고 풍성한 디자인"><span>과감하고 풍성한 디자인</span></label>
+      </div>
+    </fieldset>
+
+    <h3 class="batang" style="font-size:15px;font-weight:400;margin:clamp(20px,3.4vw,26px) 0 14px;padding:0 0 9px;border-bottom:1px solid rgba(27,25,23,.1);letter-spacing:.01em">속눈썹 펌</h3>
+
+    <fieldset class="group">
+      <legend><span class="cnum">01</span>펌</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="펌 종류" value="영양펌"><span>영양펌</span></label>
+        <label class="chip"><input type="checkbox" data-group="펌 종류" value="블랙틴트펌"><span>블랙틴트펌</span></label>
+        <label class="chip"><input type="checkbox" data-group="펌 종류" value="영양블랙틴트펌"><span>영양블랙틴트펌</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span class="cnum">02</span>컬</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="펌 컬" value="바짝 올라간 컬"><span>바짝 올라간 컬</span></label>
+        <label class="chip"><input type="checkbox" data-group="펌 컬" value="자연스러운 컬"><span>자연스러운 컬</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field" style="margin-top:0">
+      <label for="rod">롯드</label>
+      <input class="text" id="rod" name="롯드" type="text" placeholder="예: 3호 / 상담 후 결정">
+    </div>
+
+    <div class="field">
+      <label for="memo">기타상담내역</label>
+      <span class="hint">궁금한 점이나 원하시는 부분을 편하게 적어주세요.</span>
+      <textarea class="text" id="memo" name="기타상담내역" placeholder="예: 눈꺼풀이 얇아서 최대한 자연스럽게 하고 싶어요 / 3주 뒤 중요한 일정이 있어요"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-label="시술동의서">
+  <div class="sec">
+    <div class="sechead"><span class="num">IV</span><h2>시술동의서</h2><span class="tag">필수</span></div>
+
+    <div class="terms">
+      <p>본인 <span class="who" id="nameEcho">　　　</span> 은 본 샵에서 제공하는 서비스와 동의서에 기재된 질문, 규정, 조건 등을 충분히 인지하였습니다.</p>
+      <p>시술 전 주의사항 및 준수사항에 대해 꼼꼼히 확인하였으며 인지하였으며 철저히 지키겠습니다.</p>
+      <p>속눈썹연장은 자연속눈썹에 안전한 접착제를 사용하여 가모를 붙이는 시술로 알러지 반응이 발생할 수 있습니다.</p>
+      <p>연장시 눈에 약간의 충혈현상은 있을 수 있으며, 시술 전 수면부족, 눈 피로 안질환등이 있을 경우 가급적 시술을 피하는 게 좋으며, 무리한 시술 시 안과에 가야 하는 상황이 발생할 수 있다는 사실을 고지 받았으며 동의합니다.</p>
+      <p>속눈썹 펌은 화학제품을 이용하여 개인에 따라 알러지 반응이 발생할 가능성이 있으며 이에 대한 책임은 고객님에게 있습니다.</p>
+      <p>시술확인을 위한 보관용으로 시술 부위 전 후 촬영이 있으며 홍보 목적으로 sns에게 게시 될 수 있으니 원하지 않을 경우 촬영 이후 말씀해 주시기 바랍니다.</p>
+      <p>시술 후 어떠한 경우에도 환불은 불가함에 동의합니다.</p>
+      <ul class="list">
+        <li>가모/인모 탈락</li>
+        <li>결과불만족</li>
+        <li>통증정도 또는 개인적 사항 등</li>
+      </ul>
+      <p>본인은 이에 동의하였으며 시술 전/후 발생하는 모든 책임은 본인에게 있음을 인지합니다.</p>
+
+      <div class="closing">
+        <p>상기 본인은 사전에 시술에 대한 충분한 설명을 들었으며, 동의서 내용에 관하여 충분한 숙지 및 숙고 후 본인의 판단 하에 시술을 진행하였음에 동의합니다.</p>
+        <ul class="list">
+          <li>상기 본인의 동의 후 시술을 진행하였으므로 시술자는 추후 동의 내용과 관련하여 어떠한 책임도 지지 않음에 동의합니다.</li>
+          <li>본인은 상기 내용에 대한 약관 및 개인정보 활용에 대한 충분한 사전안내를 받았으며, 이 내용에 대해 동의합니다.</li>
+        </ul>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" id="agree" required>
+        <span>위 시술동의서 내용을 모두 읽고 이에 동의합니다. <span style="font-weight:400;color:#6B5A38">(필수)</span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-label="서명">
+  <div class="sec">
+    <div class="sechead"><span class="num">V</span><h2>서명일자 &amp; 서명</h2><span class="tag">필수</span></div>
+
+    <div class="field">
+      <label for="sigDate">서명일자</label>
+      <input class="text" id="sigDate" name="서명일자" type="date" required>
+    </div>
+
+    <div class="field">
+      <div class="qlabel">서명</div>
+      <span class="hint">아래 칸에 손가락으로 서명해 주세요. 잘못 썼다면 '다시 쓰기'를 눌러 주세요.</span>
+      <div class="sigwrap">
+        <div class="canvasbox">
+          <canvas id="sig" aria-label="서명 입력란" role="img"></canvas>
+        </div>
+        <div class="sigfoot">
+          <span class="cue" id="sigCue">서명을 기다리고 있어요</span>
+          <button class="ghost" type="button" id="clearSig">다시 쓰기</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot-note">'동의서 제출하기'를 누르면 원장님 메일로 바로 전달됩니다. 제출 후에는 화면이 잠시 바뀌었다가 접수 완료 안내가 나타나요.</p>
+
+    <button class="btn" type="submit" form="consent" id="send">동의서 제출하기 <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="microcopy">작성하신 내용과 서명은 시술 동의 확인 목적으로만 사용됩니다.</p>
+    <div class="err" id="err" hidden role="alert"></div>
+  </div>
+</section>
+
+</div><!-- /formArea -->
+
+<section class="card" id="doneArea" hidden aria-label="접수 완료">
+  <div class="done">
+    <div class="stamp" aria-hidden="true">✓</div>
+    <h2 class="batang">동의서가 접수되었습니다.<br>감사합니다.</h2>
+    <p class="lead">작성해 주신 내용과 서명은 원장님이 확인합니다. 시술 당일 뵙고 남은 부분은 함께 정해요.</p>
+    <div class="callout">오시는 날 <b>연락처</b>로 확인 안내를 드릴 수 있어요. 궁금한 점은 인스타그램 DM(<b>@browooa_lash</b>)으로도 편하게 말씀해 주세요.</div>
+    <p class="small">서울특별시 양천구 목동로19길 13, 1층 브로우아<br>BROWOOA · BROW &amp; LASH · MOKDONG</p>
+  </div>
+</section>
+
+<!-- 실제 전송 폼: formsubmit multipart (서명 PNG 첨부) -->
+<form id="consent" action="https://formsubmit.co/mina2342@naver.com" method="POST" enctype="multipart/form-data" novalidate style="position:fixed;left:-9999px;top:0;width:340px;height:1px;overflow:hidden;opacity:0;pointer-events:none">
+  <input type="hidden" name="_subject" id="fSubject" value="[브로우아] 무료모델 시술 동의서">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://browooa.github.io/consent/?sent=1">
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+  <input type="hidden" name="모델명" id="fName">
+  <input type="hidden" name="생년월일" id="fBirth">
+  <input type="hidden" name="연락처" id="fTel">
+  <input type="hidden" name="방문경로" id="fVisit">
+  <input type="hidden" name="추천인" id="fRef">
+  <input type="hidden" name="체크리스트" id="fCheck">
+  <input type="hidden" name="속눈썹연장_컬" id="fCurl">
+  <input type="hidden" name="속눈썹연장_모" id="fHair">
+  <input type="hidden" name="속눈썹연장_두께" id="fThick">
+  <input type="hidden" name="속눈썹연장_길이" id="fLen">
+  <input type="hidden" name="속눈썹연장_디자인" id="fDesign">
+  <input type="hidden" name="속눈썹펌_펌" id="fPerm">
+  <input type="hidden" name="속눈썹펌_컬" id="fPermCurl">
+  <input type="hidden" name="롯드" id="fRod">
+  <input type="hidden" name="기타상담내역" id="fMemo">
+  <input type="hidden" name="시술동의" id="fAgree">
+  <input type="hidden" name="서명일자" id="fDate">
+  <input type="file" name="서명" id="fFile" accept="image/png" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <textarea name="서명이미지(base64)" id="fDataUrl" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></textarea>
+</form>
+
+<footer class="foot">
+  서울특별시 양천구 목동로19길 13, 1층 브로우아<br>
+  <a href="https://www.instagram.com/browooa_lash/">@browooa_lash</a><br>
+  BROWOOA · FREE MODEL CONSENT SHEET
+</footer>
+
+</div>
+<script>
+{
+/* ---------- 0. 접수 완료 화면 (?sent=1) ---------- */
+const sent=/[?&]sent=1(&|$)/.test(location.search);
+if(sent){
+  document.getElementById('formArea').hidden=true;
+  document.getElementById('doneArea').hidden=false;
+  try{history.replaceState(null,'','./');}catch(_){}
+}
+
+/* ---------- 1. 오늘 날짜 (Asia/Seoul) ---------- */
+const dateEl=document.getElementById('sigDate');
+try{
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}); // YYYY-MM-DD
+  dateEl.value=today;
+}catch(_){}
+
+/* ---------- 2. 선택 칩 상태 ---------- */
+document.querySelectorAll('.chip input,.curl input').forEach(input=>{
+  const box=input.closest('.chip,.curl');
+  const sync=()=>box.classList.toggle('on',input.checked);
+  input.addEventListener('change',sync);
+  sync();
+});
+/* 방문경로 '추천인' 선택 시 입력칸 노출 */
+const refWrap=document.getElementById('refWrap');
+const refInput=document.getElementById('ref');
+document.querySelectorAll('input[data-group="visit"]').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const chosen=[...document.querySelectorAll('input[data-group="visit"]')].some(x=>x.checked&&x.value==='추천인');
+    refWrap.hidden=!chosen;
+    if(chosen) refInput.focus({preventScroll:true});
+  });
+});
+/* 모델명을 동의서 본문 빈칸에 비춰 주기 */
+const nameInput=document.getElementById('name');
+const nameEcho=document.getElementById('nameEcho');
+nameInput.addEventListener('input',()=>{
+  const v=nameInput.value.trim();
+  nameEcho.textContent=v||'　　　';
+});
+
+/* ---------- 3. 손가락 서명 패드 ---------- */
+const canvas=document.getElementById('sig');
+const ctx=canvas.getContext('2d');
+const cue=document.getElementById('sigCue');
+let hasInk=false,drawing=false,lastX=0,lastY=0;
+
+function setupCanvas(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(rect.height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineWidth=2.1;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1B1917';
+  hasInk=false;updateCue();
+}
+function updateCue(){
+  cue.textContent=hasInk?'서명이 들어갔어요. 마음에 안 들면 다시 써 주세요.':'서명을 기다리고 있어요';
+  cue.classList.toggle('done',hasInk);
+  document.getElementById('err').hidden=true;
+}
+function point(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+canvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  if(canvas.setPointerCapture){try{canvas.setPointerCapture(e.pointerId);}catch(_){}}
+  drawing=true;const p=point(e);lastX=p.x;lastY=p.y;
+  ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(lastX+.01,lastY);ctx.stroke();
+  hasInk=true;updateCue();
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  e.preventDefault();
+  const p=point(e);
+  ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(p.x,p.y);ctx.stroke();
+  lastX=p.x;lastY=p.y;
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>canvas.addEventListener(t,()=>{drawing=false;}));
+document.getElementById('clearSig').addEventListener('click',()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  hasInk=false;drawing=false;updateCue();
+});
+/* 화면 회전/크기 변경 시 한 번만 다시 잡기 */
+let lastW=0;
+window.addEventListener('resize',()=>{
+  const w=canvas.getBoundingClientRect().width;
+  if(Math.abs(w-lastW)>2){lastW=w;if(!hasInk)setupCanvas();}
+});
+window.addEventListener('load',()=>{setupCanvas();lastW=canvas.getBoundingClientRect().width;});
+setupCanvas();
+
+/* ---------- 4. 서명 PNG 만들기 (여백 잘라내기) ---------- */
+function trimmedCanvas(){
+  const w=canvas.width,h=canvas.height;
+  let data;
+  try{data=ctx.getImageData(0,0,w,h).data;}catch(_){return null;}
+  let minX=w,minY=h,maxX=-1,maxY=-1;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      if(data[(y*w+x)*4+3]>8){
+        if(x<minX)minX=x;if(x>maxX)maxX=x;
+        if(y<minY)minY=y;if(y>maxY)maxY=y;
+      }
+    }
+  }
+  if(maxX<minX||maxY<minY)return null;
+  const pad=Math.round(w*0.02)+10;
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+  maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+  const out=document.createElement('canvas');
+  out.width=maxX-minX+1;out.height=maxY-minY+1;
+  const o=out.getContext('2d');
+  o.fillStyle='#FFFFFF';o.fillRect(0,0,out.width,out.height);
+  o.drawImage(canvas,minX,minY,out.width,out.height,0,0,out.width,out.height);
+  return out;
+}
+function canvasBlob(){
+  const t=trimmedCanvas();
+  return new Promise(res=>{
+    if(!t){res(null);return;}
+    if(t.toBlob){t.toBlob(b=>res(b),'image/png');}
+    else{res(null);}
+  });
+}
+
+/* ---------- 5. 제출 전 값 정리 + 서명 첨부 ---------- */
+const form=document.getElementById('consent');
+const btn=document.getElementById('send');
+const errBox=document.getElementById('err');
+
+function picked(group){
+  return [...document.querySelectorAll(`input[data-group="${group}"]`)].filter(x=>x.checked).map(x=>x.value);
+}
+function fill(id,val){document.getElementById(id).value=val||'';}
+function fail(msg,el){
+  errBox.textContent=msg;
+  errBox.hidden=false;
+  (el||errBox).scrollIntoView({behavior:'smooth',block:'center'});
+  btn.removeAttribute('aria-busy');
+  btn.disabled=false;
+  btn.firstChild.textContent='동의서 제출하기 ';
+}
+function check(){
+  if(!nameInput.value.trim()){nameInput.focus();return '모델명을 적어 주세요.';}
+  if(!document.getElementById('birth').value.trim()){document.getElementById('birth').focus();return '생년월일을 적어 주세요.';}
+  if(!document.getElementById('tel').value.trim()){document.getElementById('tel').focus();return '연락처를 적어 주세요.';}
+  if(!document.getElementById('agree').checked){document.getElementById('agree').focus();return '시술동의서 내용에 동의해 주세요.';}
+  if(!dateEl.value){dateEl.focus();return '서명일자를 확인해 주세요.';}
+  if(!hasInk){return '서명란에 손가락으로 서명해 주세요.';}
+  return '';
+}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  errBox.hidden=true;
+  const problem=check();
+  if(problem){fail(problem,problem.includes('서명란')?canvas:null);return;}
+
+  fill('fName',nameInput.value.trim());
+  fill('fBirth',document.getElementById('birth').value.trim());
+  fill('fTel',document.getElementById('tel').value.trim());
+  fill('fVisit',picked('visit').join(', '));
+  fill('fRef',refWrap.hidden?'':refInput.value.trim());
+  fill('fCheck',picked('check').join(' / '));
+  fill('fCurl',picked('연장 컬').join(', '));
+  fill('fHair',picked('연장 모').join(', '));
+  fill('fThick',picked('연장 두께').join(', '));
+  fill('fLen',picked('연장 길이').join(', '));
+  fill('fDesign',picked('연장 디자인').join(', '));
+  fill('fPerm',picked('펌 종류').join(', '));
+  fill('fPermCurl',picked('펌 컬').join(', '));
+  fill('fRod',document.getElementById('rod').value.trim());
+  fill('fMemo',document.getElementById('memo').value.trim());
+  fill('fAgree','동의함');
+  fill('fDate',dateEl.value);
+  fill('fSubject','[브로우아] 무료모델 시술 동의서 – '+nameInput.value.trim());
+
+  btn.setAttribute('aria-busy','true');
+  btn.disabled=true;
+  btn.firstChild.textContent='보내는 중… ';
+
+  const blot=await canvasBlob();
+  const fileInput=document.getElementById('fFile');
+  let attached=false;
+  if(blot){
+    const fileName='signature-'+dateEl.value.replace(/-/g,'')+'.png';
+    try{
+      const dt=new DataTransfer();
+      dt.items.add(new File([blot],fileName,{type:'image/png'}));
+      fileInput.files=dt.files;
+      attached=fileInput.files.length>0;
+    }catch(_){attached=false;}
+    if(!attached){
+      /* 아주 오래된 브라우저: 첨부 대신 data URL 로 남기기 */
+      try{
+        const t=trimmedCanvas();
+        if(t) document.getElementById('fDataUrl').value=t.toDataURL('image/png');
+      }catch(_){}
+    }
+  }
+  form.submit();
+});
+
+/* 필수 체크가 풀리면 경고를 지워 준다 */
+['agree','name','birth','tel'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{errBox.hidden=true;});
+  document.getElementById(id).addEventListener('change',()=>{errBox.hidden=true;});
+});
+}
+</script>
+</body>
+</html>
