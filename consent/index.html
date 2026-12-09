@@ -10,7 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="무료모델 시술 동의서 | 브로우아">
 <meta property="og:description" content="브로우아 목동본점 무료모델 시술 동의서. 시술 전 확인 사항을 작성하고 손가락 서명으로 제출해 주세요.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.0.18/700.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 /* VOICE: 종이 동의서를 그대로 옮긴 담백한 문장, 앞뒤에 붙이는 안내만 시술자 말투
    IDEA: 시술 전에 건네는 한 장의 동의서 (card stock)
@@ -258,7 +262,7 @@ canvas#sig{display:block;width:100%;height:172px;touch-action:none;cursor:crossh
     <div class="sechead"><span class="num">IV</span><h2>시술동의서</h2><span class="tag">필수</span></div>
 
     <div class="terms">
-      <p>본인 <span class="who" id="nameEcho"></span> 님은 브로우아의 무료 모델 시술 조건과 내용을 충분히 안내받았으며, 본인의 자발적 판단과 선택에 따라 이에 신청하였습니다.</p>
+      <p><span id="agreeLead">본인은</span> 브로우아의 무료 모델 시술 조건과 내용을 충분히 안내받았으며, 본인의 자발적 판단과 선택에 따라 이에 신청하였습니다.</p>
 
       <h3><span class="tnum">01</span>촬영 및 초상권 동의</h3>
       <p>시술 확인 및 포트폴리오·마케팅·홍보 목적으로 <strong>시술 부위 및 얼굴(눈매·전체 모습 등) 전·후 사진·영상 촬영</strong>이 필수로 진행되며, 촬영된 자료가 인스타그램·블로그·카페 등 SNS 및 온라인 홍보 채널에 <strong>게시·활용</strong>될 수 있음을 안내받았고 이에 <strong>전적으로 동의</strong>합니다.</p>
@@ -395,11 +399,17 @@ document.querySelectorAll('.chip input').forEach(input=>{
 });
 /* 모델명을 동의서 본문 빈칸에 비춰 주기 */
 const nameInput=document.getElementById('name');
-const nameEcho=document.getElementById('nameEcho');
-nameInput.addEventListener('input',()=>{
+const agreeLead=document.getElementById('agreeLead');
+function renderLead(){
   const v=nameInput.value.trim();
-  nameEcho.textContent=v;
-});
+  agreeLead.textContent='';
+  if(!v){agreeLead.textContent='본인은';return;}
+  agreeLead.append('본인 ');
+  const b=document.createElement('strong');
+  b.textContent=v;
+  agreeLead.append(b,' 님은');
+}
+nameInput.addEventListener('input',renderLead);
 
 /* ---------- 3. 손가락 서명 패드 ---------- */
 const canvas=document.getElementById('sig');
